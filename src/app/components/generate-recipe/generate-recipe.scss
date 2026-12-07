@@ -1,7 +1,82 @@
 .generate-recipe-content-container {
   max-width: 1440px;
   width: 100%;
+}
+
+.generate-recipe-content {
   margin: 32px;
+}
+
+.generate-recipe-content-header {
+  width: 100%;
+  margin-top: 96px;
+  margin-bottom: 40px;
+  display: flex;
+  align-items: center;
+  flex-direction: column;
+  color: rgba(30, 85, 21, 1);
+  font-family: 'Quicksand-Regular';
+
+  > h1 {
+    font-size: 54px;
+    font-family: 'Quicksand-Semibold';
+  }
+
+  > p {
+    font-size: 24px;
+  }
+}
+
+.generate-recipe-ingredients-section {
+  display: flex;
+  justify-content: space-between;
+  gap: 32px;
+}
+
+.generate-recipe-ingredients-section > section {
+  flex: 1;
+  min-width: 0;
+}
+
+.generate-recipe-ingredients-style {
+  background-color: rgba(57, 96, 57, 0.3);
+  border-radius: 20px;
+  color: rgba(16, 49, 11, 1);
+  font-size: 20px;
+  font-family: 'Quicksand-Regular';
+}
+
+.ingredients-container {
+  margin: 16px;
+  display: flex;
+  justify-content: space-between;
+  gap: 32px;
+}
+
+.ingredients-container > section {
+  flex: 1;
+  min-width: 0;
+}
+
+.generate-recipe-ingredients-add {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.generate-recipe-ingredients-add > div {
+  flex: 1;
+  min-width: 0;
+}
+
+.generate-recipe-ingredients-list {
+}
+
+.generate-recipe-button-area {
+  width: 100%;
+  margin-top: 40px;
+  display: flex;
+  justify-content: end;
 }
 
 @media (min-width: 1441px) {

@@ -96,6 +96,18 @@ a {
             background-color: rgba(250, 224, 198, 1);
         }
     }
+
+    &--green {
+        background-color: rgba(57, 96, 57, 1);
+        color: rgba(250, 240, 230, 1);
+        transition: ease-in-out 125ms;
+
+        &:hover {
+            background-color: rgba(5, 94, 5, 1);
+            color: rgba(255, 255, 255, 1);
+            scale: 1.02;
+        }
+    }
 }
 
 
