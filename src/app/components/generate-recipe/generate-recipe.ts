@@ -46,4 +46,14 @@ export class GenerateRecipe {
     ]);
     console.log(this.ingredients());
   }
+
+  editIngredient () {
+    //TODO
+    console.log("EDIT");
+  }
+
+  deleteIngredient () {
+    //TODO
+    console.log("DELETE");
+  }
 }
