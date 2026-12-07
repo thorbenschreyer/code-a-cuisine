@@ -13,62 +13,94 @@
         <!--########## Add ingrdeient ########## -->
         <section class="generate-recipe-ingredients-add generate-recipe-ingredients-style">
           <div class="ingredients-container">
-          <div class="ingredients-container-ingredients">
-            <p>Ingredient</p>
-            <input class="input-ingredient-style input-ingredient" type="text">
-          </div>
-
-          <div class="ingredients-container-serving-size">
-            <p>Serving size</p>
-            <div class="serving-size-input-section">
-              <input placeholder="1000" class="input-ingredient-style input-ingredient-style--amount" type="text" />
-              
-              
-              <button 
-              (click)="unitIsShown.set(!unitIsShown())" 
-              [class.isActive]="unitIsShown()"
-              type="button" 
-              class="unit-dropdown">
-              <span> {{usedUnit}} <img class="dropdown-img" src="/assets/images/arrow_drop_down.svg" alt="arrow-dropdown" /></span>
-              </button>
-
-
-
-
-
-              <button class="add-btn"><img class="add-btn--img" src="/assets/images/add-icon.svg" alt="add"></button>
+            <div class="ingredients-container-ingredients">
+              <p>Ingredient</p>
+              <input
+                class="input-ingredient-style input-ingredient"
+                type="text"
+                [(ngModel)]="ingredient"
+              />
             </div>
-          </div>
+
+            <div class="ingredients-container-serving-size">
+              <p>Serving size</p>
+              <div class="serving-size-input-section">
+                <input
+                  placeholder="1000"
+                  class="input-ingredient-style input-ingredient-style--amount"
+                  type="text"
+                  [(ngModel)]="amount"
+                />
+
+                <div class="choose-unit">
+                  <button
+                    (click)="unitIsShown.set(!unitIsShown())"
+                    [class.isActive]="unitIsShown()"
+                    type="button"
+                    class="unit-dropdown"
+                  >
+                    <span class="current-unit">
+                      {{ usedUnit }}
+                      <img
+                        class="dropdown-img"
+                        src="/assets/images/arrow_drop_down.svg"
+                        alt="arrow-dropdown"
+                    /></span>
+                  </button>
+                  @if (unitIsShown()) {
+                    <ul
+                      class="show-unit-list"
+                      [class.isActive]="unitIsShown()"
+                      animate.enter="dropdown-enter"
+                      animate.leave="dropdown-leave"
+                    >
+                      @for (unit of unitList; track unit) {
+                        <li
+                          class="unit-list"
+                          (click)="unitIsShown.set(!unitIsShown); setUnitValue(unit)"
+                        >
+                          {{ unit }}
+                        </li>
+                      }
+                    </ul>
+                  }
+                </div>
+
+                <button class="add-btn" (click)="addIngredient()">
+                  <img class="add-btn--img" src="/assets/images/add-icon.svg" alt="add" />
+                </button>
+              </div>
+            </div>
           </div>
         </section>
 
         <!--########## List of ingrdients ########## -->
         <section class="generate-recipe-ingredients-list generate-recipe-ingredients-style">
           <div class="ingredients-container">
-          <p>List of your Ingredients</p>
-          <ul>
-            <div>
-              <li>100g Pasta</li>
-              <img src="" alt="edit" /> <img src="" alt="delete" />
-            </div>
-            <div>
-              <li>100g Baby spinach</li>
-              <img src="" alt="edit" /> <img src="" alt="delete" />
-            </div>
-            <div>
-              <li>260g Cherrytomates</li>
-              <img src="" alt="edit" /> <img src="" alt="delete" />
-            </div>
-            <div>
-              <li>1 Egg</li>
-              <img src="" alt="edit" /> <img src="" alt="delete" />
-            </div>
-          </ul>
+            <p>List of your Ingredients</p>
+            <ul>
+              <div>
+                <li>100g Pasta</li>
+                <img src="" alt="edit" /> <img src="" alt="delete" />
+              </div>
+              <div>
+                <li>100g Baby spinach</li>
+                <img src="" alt="edit" /> <img src="" alt="delete" />
+              </div>
+              <div>
+                <li>260g Cherrytomates</li>
+                <img src="" alt="edit" /> <img src="" alt="delete" />
+              </div>
+              <div>
+                <li>1 Egg</li>
+                <img src="" alt="edit" /> <img src="" alt="delete" />
+              </div>
+            </ul>
           </div>
         </section>
       </div>
       <span class="generate-recipe-button-area">
-      <button class="btn btn--green">Next Step</button>
+        <button class="btn btn--green">Next Step</button>
       </span>
     </div>
   </div>

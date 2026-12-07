@@ -1,15 +1,36 @@
 import { Component, signal } from '@angular/core';
+import { Ingredient } from '../../interfaces/ingredient';
+import { FormsModule } from '@angular/forms';
 
 @Component({
   selector: 'app-generate-recipe',
-  imports: [],
+  imports: [FormsModule],
   templateUrl: './generate-recipe.html',
   styleUrls: ['./generate-recipe.scss', './generate-recipe-resp.scss'],
 })
 export class GenerateRecipe {
   unitList = ['gram', 'pice', 'ml'];
-
   usedUnit = this.unitList[0];
-
   unitIsShown = signal(false);
+  ingredient: string = ""
+  amount: number = 100
+   
+  ingredients = signal<Ingredient[]> ([]);
+
+
+  setUnitValue (clickedUnit: string) {
+    this.usedUnit = clickedUnit;
+  }
+
+  addIngredient() {
+    this.ingredients.update(items => [
+      ...items, 
+      {
+        ingredient: this.ingredient,
+        amount: this.amount,
+        unit: this.usedUnit
+      }
+    ]);
+    console.log(this.ingredients());
+  }
 }
