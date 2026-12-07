@@ -48,10 +48,11 @@ export class GenerateRecipe {
     console.log(this.ingredients());
   }
 
-  editIngredient () {
-    //TODO
-    this.eidtOpen.set(!this.eidtOpen())
-  }
+editIngredient() {
+  document.startViewTransition(() => {
+    this.eidtOpen.update(value => !value);
+  });
+}
 
   deleteIngredient () {
     //TODO
