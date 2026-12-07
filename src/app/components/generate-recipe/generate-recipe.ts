@@ -15,6 +15,7 @@ export class GenerateRecipe {
   unitIsShown = signal(false);
   ingredient: string = '';
   amount: number = 100;
+  eidtOpen = signal(false)
 
   ingredients = signal<Ingredient[]>([]);
 
@@ -49,7 +50,7 @@ export class GenerateRecipe {
 
   editIngredient () {
     //TODO
-    console.log("EDIT");
+    this.eidtOpen.set(!this.eidtOpen())
   }
 
   deleteIngredient () {

@@ -239,7 +239,7 @@
 .ingredients-list-item {
   display: flex;
   justify-content: space-between;
-  width: 100%;
+  width: 95%;
 }
 
 .list-item {
@@ -258,6 +258,10 @@
     height: 5px;
     border-radius: 50%;
     background-color: currentColor;
+  }
+
+  &.onEdit:hover {
+    background-color: unset;
   }
 
   &:hover {
@@ -285,19 +289,39 @@
 
 .list-item-content {
   width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 8px;
 }
 
 .list-item-img {
   display: flex;
+  align-items: center;
   margin-right: 8px;
   gap: 16px;
 }
 
 .ingredients-edit-img {
   border-radius: 2px;
+  width: 18px;
+  height: 18px;
 
   &:hover {
     background-color: rgba(57, 96, 57, 0.4);
+  }
+}
+
+.ingredient-enter {
+  animation: ingredientFade 250ms ease-out;
+}
+
+@keyframes ingredientFade {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
   }
 }
 

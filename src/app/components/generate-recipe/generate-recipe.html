@@ -79,14 +79,70 @@
           <div class="ingredients-container ingredients-container--list">
             <p>List of your Ingredients</p>
             <ul class="ingredients-list">
-              <li class="list-item">
+              <li class="list-item" [class.onEdit]="eidtOpen()">
                 <div class="ingredients-list-item">
                   <div class="list-item-content">
-                    <span class="igredient-amount">260</span>
-                    <span class="igredient-unit">Unit</span>
+                    @if (eidtOpen()) {
+                        <input
+                          placeholder="1000"
+                          class="input-ingredient-style input-ingredient-style--amount"
+                          type="text"
+                          [(ngModel)]="amount"
+                        />
+
+                        <div class="choose-unit">
+                          <button
+                            (click)="unitIsShown.set(!unitIsShown())"
+                            [class.isActive]="unitIsShown()"
+                            type="button"
+                            class="unit-dropdown"
+                          >
+                            <span class="current-unit">
+                              {{ usedUnit }}
+                              <img
+                                class="dropdown-img"
+                                src="/assets/images/arrow_drop_down.svg"
+                                alt="arrow-dropdown"
+                            /></span>
+                          </button>
+                          @if (unitIsShown()) {
+                            <ul
+                              class="show-unit-list"
+                              [class.isActive]="unitIsShown()"
+                              animate.enter="dropdown-enter"
+                              animate.leave="dropdown-leave"
+                            >
+                              @for (unit of unitList; track unit) {
+                                <li
+                                  class="unit-list"
+                                  (click)="unitIsShown.set(!unitIsShown); setUnitValue(unit)"
+                                >
+                                  {{ unit }}
+                                </li>
+                              }
+                            </ul>
+                          }
+                      </div>
+                    } @else {
+                      <span class="igredient-amount">260</span>
+                      <span class="igredient-unit">Unit</span>
+                    }
                     <span class="igredient-ingredient">Cherrytomates</span>
                   </div>
-                  <div class="list-item-img"><img (click)="editIngredient()" class="ingredients-edit-img" src="/assets/images/edit.svg" alt="edit" /> <img (click)="deleteIngredient()" class="ingredients-edit-img" src="/assets/images/delete.svg" alt="delete" /></div>
+                  <div class="list-item-img">
+                    <img
+                      (click)="editIngredient()"
+                      class="ingredients-edit-img"
+                      src="/assets/images/edit.svg"
+                      alt="edit"
+                    />
+                    <img
+                      (click)="deleteIngredient()"
+                      class="ingredients-edit-img"
+                      src="/assets/images/delete.svg"
+                      alt="delete"
+                    />
+                  </div>
                 </div>
               </li>
             </ul>
@@ -99,3 +155,9 @@
     </div>
   </div>
 </main>
+
+<!--########## 
+        TODO Die linke seite unabhängig in der höhe machen von der rechten und die rechte mindestens eine höhe x die sich ausbaut
+        
+        
+        ########## -->
