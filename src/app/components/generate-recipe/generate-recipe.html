@@ -22,7 +22,20 @@
             <p>Serving size</p>
             <div class="serving-size-input-section">
               <input placeholder="1000" class="input-ingredient-style input-ingredient-style--amount" type="text" />
-              <span class="unit-dropdown"><input placeholder="piece" class="input-ingredient-style input-ingredient-style--unit" type="text" /> <img class="dropdown-img" src="/assets/images/arrow_drop_down.svg" alt="arrow-dropdown" /></span>
+              
+              
+              <button 
+              (click)="unitIsShown.set(!unitIsShown())" 
+              [class.isActive]="unitIsShown()"
+              type="button" 
+              class="unit-dropdown">
+              <span> {{usedUnit}} <img class="dropdown-img" src="/assets/images/arrow_drop_down.svg" alt="arrow-dropdown" /></span>
+              </button>
+
+
+
+
+
               <button class="add-btn"><img class="add-btn--img" src="/assets/images/add-icon.svg" alt="add"></button>
             </div>
           </div>

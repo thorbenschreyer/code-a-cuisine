@@ -1,9 +1,15 @@
-import { Component } from '@angular/core';
+import { Component, signal } from '@angular/core';
 
 @Component({
   selector: 'app-generate-recipe',
   imports: [],
   templateUrl: './generate-recipe.html',
-  styleUrls: ['./generate-recipe.scss', './generate-recipe-resp.scss']
+  styleUrls: ['./generate-recipe.scss', './generate-recipe-resp.scss'],
 })
-export class GenerateRecipe {}
+export class GenerateRecipe {
+  unitList = ['gram', 'pice', 'ml'];
+
+  usedUnit = this.unitList[0];
+
+  unitIsShown = signal(false);
+}

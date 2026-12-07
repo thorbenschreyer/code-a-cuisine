@@ -108,14 +108,29 @@
 
 .unit-dropdown {
   position: relative;
+  display: flex;
+  align-items: center;
+  padding-left: 16px;
+  width: 85px;
+  height: 36px;
+  font-size: 18px;
+  color: rgba(16, 49, 11, 1);
+  background-color: rgba(250, 240, 230, 0.8);
+  border-radius: 20px;
+  border: none;
+  cursor: pointer;
+
+    &.isActive {
+      background-color: orange;
+    }
 }
 
 .dropdown-img {
   position: absolute;
   width: 10px;
   height: 5px;
-  right: 16px;
-  top: 16px
+  right: 12px;
+  top: 16px;
 }
 
 .add-btn {
