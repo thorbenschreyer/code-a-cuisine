@@ -50,6 +50,8 @@
   margin: 16px;
   display: flex;
   justify-content: space-between;
+  flex: 1;
+  min-width: 0;
   gap: 32px;
 }
 
@@ -64,12 +66,14 @@
   gap: 16px;
 }
 
-.generate-recipe-ingredients-add > div {
-  flex: 1;
+.ingredients-container-ingredients {
+  flex: 6;
   min-width: 0;
 }
 
-.generate-recipe-ingredients-list {
+.ingredients-container-serving-size {
+  flex: 4;
+  min-width: 0;
 }
 
 .generate-recipe-button-area {
@@ -77,6 +81,52 @@
   margin-top: 40px;
   display: flex;
   justify-content: end;
+}
+
+.input-ingredient-style {
+  background-color: rgba(250, 240, 230, 0.8);
+  border-radius: 20px;
+
+  &--amount {
+    max-width: 60px;
+  }
+
+  &--unit {
+    max-width: 80px;
+  }
+}
+
+.input-ingredient {
+  width: 100%;
+}
+
+.serving-size-input-section {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.unit-dropdown {
+  position: relative;
+}
+
+.dropdown-img {
+  position: absolute;
+  width: 10px;
+  height: 5px;
+  right: 16px;
+  top: 16px
+}
+
+.add-btn {
+  background: none;
+  border: none;
+  cursor: pointer;
+
+  &--img {
+    width: 18px;
+    height: 18px;
+  }
 }
 
 @media (min-width: 1441px) {

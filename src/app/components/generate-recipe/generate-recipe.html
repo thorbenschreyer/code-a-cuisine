@@ -13,16 +13,17 @@
         <!--########## Add ingrdeient ########## -->
         <section class="generate-recipe-ingredients-add generate-recipe-ingredients-style">
           <div class="ingredients-container">
-          <div>
+          <div class="ingredients-container-ingredients">
             <p>Ingredient</p>
+            <input class="input-ingredient-style input-ingredient" type="text">
           </div>
 
-          <div>
+          <div class="ingredients-container-serving-size">
             <p>Serving size</p>
-            <div>
-              <input type="text" />
-              <span><input type="text" /> <img src="" alt="" /></span>
-              <button>+</button>
+            <div class="serving-size-input-section">
+              <input placeholder="1000" class="input-ingredient-style input-ingredient-style--amount" type="text" />
+              <span class="unit-dropdown"><input placeholder="piece" class="input-ingredient-style input-ingredient-style--unit" type="text" /> <img class="dropdown-img" src="/assets/images/arrow_drop_down.svg" alt="arrow-dropdown" /></span>
+              <button class="add-btn"><img class="add-btn--img" src="/assets/images/add-icon.svg" alt="add"></button>
             </div>
           </div>
           </div>
