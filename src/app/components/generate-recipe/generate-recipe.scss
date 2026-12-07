@@ -3,13 +3,17 @@
   width: 100%;
 }
 
+.main-logo {
+  margin-top: 32px;
+}
+
 .generate-recipe-content {
-  margin: 32px;
+  margin: 0px 32px;
 }
 
 .generate-recipe-content-header {
   width: 100%;
-  margin-top: 96px;
+  margin-top: 64px;
   margin-bottom: 40px;
   display: flex;
   align-items: center;
@@ -138,6 +142,14 @@
   background: none;
   border: none;
   cursor: pointer;
+  width: 36px;
+  height: 36px;
+  transition: ease-in-out 250ms;
+
+  &:hover {
+    background-color: rgba(250, 240, 230, 1);
+    border-radius: 5px;
+  }
 
   &--img {
     width: 18px;
