@@ -13,7 +13,10 @@ export class GenerateRecipe {
   unitList = ['gram', 'pice', 'ml'];
   usedUnit = "gram";
   savedUnit = "g"
+  usedEditUnit = "gram";
+  savedEditUnit = "g"
   unitIsShown = signal(false);
+  editUnitisShown = signal(false)
   ingredient: string = '';
   amount: number = 100;
   eidtOpen = signal(false)
@@ -33,6 +36,23 @@ export class GenerateRecipe {
 
       case 'ml':
         this.savedUnit = 'ml';
+        break;
+    }
+  }
+
+    setEditUnitValue(clickedUnit: string) {
+    this.usedEditUnit = clickedUnit
+    switch (clickedUnit) {
+      case 'gram':
+        this.savedEditUnit = 'g';
+        break;
+
+      case 'pice':
+        this.savedEditUnit = '';
+        break;
+
+      case 'ml':
+        this.savedEditUnit = 'ml';
         break;
     }
   }

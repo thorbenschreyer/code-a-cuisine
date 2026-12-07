@@ -92,30 +92,30 @@
 
                         <div class="choose-unit">
                           <button
-                            (click)="unitIsShown.set(!unitIsShown())"
-                            [class.isActive]="unitIsShown()"
+                            (click)="editUnitisShown.set(!editUnitisShown())"
+                            [class.isActive]="editUnitisShown()"
                             type="button"
                             class="unit-dropdown"
                           >
                             <span class="current-unit">
-                              {{ usedUnit }}
+                              {{ usedEditUnit }}
                               <img
                                 class="dropdown-img"
                                 src="/assets/images/arrow_drop_down.svg"
                                 alt="arrow-dropdown"
                             /></span>
                           </button>
-                          @if (unitIsShown()) {
+                          @if (editUnitisShown()) {
                             <ul
                               class="show-unit-list"
-                              [class.isActive]="unitIsShown()"
+                              [class.isActive]="editUnitisShown()"
                               animate.enter="dropdown-enter"
                               animate.leave="dropdown-leave"
                             >
                               @for (unit of unitList; track unit) {
                                 <li
                                   class="unit-list"
-                                  (click)="unitIsShown.set(!unitIsShown); setUnitValue(unit)"
+                                  (click)="editUnitisShown.set(!editUnitisShown); setEditUnitValue(unit)"
                                 >
                                   {{ unit }}
                                 </li>
@@ -160,4 +160,4 @@
         TODO Die linke seite unabhängig in der höhe machen von der rechten und die rechte mindestens eine höhe x die sich ausbaut
         
         
-        ########## -->
+        ########## -->s
