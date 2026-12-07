@@ -293,6 +293,14 @@
   gap: 16px;
 }
 
+.ingredients-edit-img {
+  border-radius: 2px;
+
+  &:hover {
+    background-color: rgba(57, 96, 57, 0.4);
+  }
+}
+
 @media (min-width: 1441px) {
   .generate-recipe-content-container {
     margin: 32px auto;
