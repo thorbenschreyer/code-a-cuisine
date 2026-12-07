@@ -10,26 +10,39 @@ import { FormsModule } from '@angular/forms';
 })
 export class GenerateRecipe {
   unitList = ['gram', 'pice', 'ml'];
-  usedUnit = this.unitList[0];
+  usedUnit = "gram";
+  savedUnit = "g"
   unitIsShown = signal(false);
-  ingredient: string = ""
-  amount: number = 100
-   
-  ingredients = signal<Ingredient[]> ([]);
+  ingredient: string = '';
+  amount: number = 100;
 
+  ingredients = signal<Ingredient[]>([]);
 
-  setUnitValue (clickedUnit: string) {
-    this.usedUnit = clickedUnit;
+  setUnitValue(clickedUnit: string) {
+    this.usedUnit = clickedUnit
+    switch (clickedUnit) {
+      case 'gram':
+        this.savedUnit = 'g';
+        break;
+
+      case 'pice':
+        this.savedUnit = '';
+        break;
+
+      case 'ml':
+        this.savedUnit = 'ml';
+        break;
+    }
   }
 
   addIngredient() {
-    this.ingredients.update(items => [
-      ...items, 
+    this.ingredients.update((items) => [
+      ...items,
       {
         ingredient: this.ingredient,
         amount: this.amount,
-        unit: this.usedUnit
-      }
+        unit: this.savedUnit,
+      },
     ]);
     console.log(this.ingredients());
   }

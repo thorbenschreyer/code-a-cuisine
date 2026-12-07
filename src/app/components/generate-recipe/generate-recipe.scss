@@ -230,15 +230,51 @@
 }
 
 .ingredients-list {
-  margin: 0px;
-  padding-left: 24px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  width: 100%;
 }
 
 .ingredients-list-item {
   display: flex;
   justify-content: space-between;
-  background-color: aqua;
   width: 100%;
+}
+
+.list-item {
+  position: relative;
+  padding: 6px 12px 6px 24px;
+  border-radius: 8px;
+  transition: background-color 200ms ease;
+
+  &::before {
+    content: '';
+    position: absolute;
+    left: 10px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background-color: currentColor;
+  }
+
+  &:hover {
+    background-color: rgba(250, 240, 230, 1);
+  }
+}
+
+.igredient-amount {
+
+}
+
+.igredient-unit {
+
+}
+
+.igredient-ingredient {
+
 }
 
 @media (min-width: 1441px) {
