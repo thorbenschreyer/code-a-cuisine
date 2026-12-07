@@ -57,6 +57,11 @@
   flex: 1;
   min-width: 0;
   gap: 32px;
+
+  &--list {
+    flex-direction: column;
+    gap: 0px;
+  }
 }
 
 .ingredients-container > section {
@@ -222,6 +227,18 @@
     opacity: 0;
     transform: translateY(-10px);
   }
+}
+
+.ingredients-list {
+  margin: 0px;
+  padding-left: 24px;
+}
+
+.ingredients-list-item {
+  display: flex;
+  justify-content: space-between;
+  background-color: aqua;
+  width: 100%;
 }
 
 @media (min-width: 1441px) {
