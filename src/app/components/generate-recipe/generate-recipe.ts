@@ -1,10 +1,11 @@
 import { Component, signal } from '@angular/core';
 import { Ingredient } from '../../interfaces/ingredient';
 import { FormsModule } from '@angular/forms';
+import { RouterLink } from '@angular/router';
 
 @Component({
   selector: 'app-generate-recipe',
-  imports: [FormsModule],
+  imports: [FormsModule, RouterLink],
   templateUrl: './generate-recipe.html',
   styleUrls: ['./generate-recipe.scss', './generate-recipe-resp.scss'],
 })
