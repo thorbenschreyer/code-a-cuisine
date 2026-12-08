@@ -1,0 +1,117 @@
+@media (min-width: 1441px) {
+  .generate-recipe-content-container {
+    margin: 32px auto;
+  }
+}
+
+@media (max-width: 980px) {
+  .ingredients-container {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 0;
+  }
+
+  .serving-size-text {
+    margin-top: 0px;
+  }
+
+  .list-item-content.onEdit {
+    align-items: flex-start;
+    display: flex;
+    flex-direction: column-reverse;
+  }
+
+  .list-item.onEdit {
+    .choose-unit {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .show-unit-list {
+      position: static;
+      margin-top: 4px;
+    }
+
+    .list-item-content {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 8px;
+    }
+  }
+
+  .generate-recipe-content-header > p {
+    text-align: center;
+  }
+}
+
+@media (max-width: 700px) {
+  .generate-recipe-ingredients-section {
+    flex-direction: column;
+  }
+
+  .generate-recipe-ingredients-section > section {
+    flex: unset;
+    min-width: none;
+    width: 100%;
+  }
+}
+
+@media (max-width: 590px) {
+  .generate-recipe-content {
+    margin: 0px 8px;
+  }
+
+  .main-logo {
+    margin-top: 8px;
+    width: 95px;
+    height: 32px;
+  }
+
+  .generate-recipe-content-header {
+    width: 100%;
+    margin-top: 32px;
+    margin-bottom: 16px;
+    align-items: start;
+  }
+
+  .generate-recipe-content-header {
+    > p {
+      text-align: start;
+      font-size: 18px;
+    }
+
+    > h1 {
+      font-size: 32px;
+      font-family: 'Quicksand-Semibold';
+    }
+  }
+
+  .generate-recipe-button-area {
+    justify-content: center;
+  }
+
+  .generate-recipe-ingredients-section > section {
+    font-size: 18px;
+  }
+
+  .list-item {
+    font-size: 16px;
+  }
+
+  .unit-dropdown {
+    font-size: 16px;
+  }
+
+  .input-ingredient-style--amount {
+    font-size: 16px;
+  }
+
+  .igredient-unit {
+    max-width: 45px;
+  }
+
+  .igredient-ingredient {
+    margin-right: 8px;
+  }
+}

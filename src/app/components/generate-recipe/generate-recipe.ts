@@ -1,30 +1,79 @@
 import { Component, signal } from '@angular/core';
-import { Ingredient } from '../../interfaces/ingredient';
 import { FormsModule } from '@angular/forms';
 import { RouterLink } from '@angular/router';
+
+import { Ingredient } from '../../interfaces/ingredient';
 
 @Component({
   selector: 'app-generate-recipe',
   imports: [FormsModule, RouterLink],
   templateUrl: './generate-recipe.html',
-  styleUrls: ['./generate-recipe.scss', './generate-recipe-resp.scss'],
+  styleUrls: [
+    './generate-recipe.scss',
+    './generate-recipe-resp.scss'
+  ],
 })
 export class GenerateRecipe {
-  unitList = ['gram', 'piece', 'ml'];
-  usedUnit = "gram";
-  savedUnit = "g"
-  usedEditUnit = "gram";
-  savedEditUnit = "g"
-  unitIsShown = signal(false);
-  editUnitisShown = signal(false)
-  ingredient: string = '';
-  amount: number = 100;
-  editOpen = signal(false)
 
+  // ==================================================
+  // INGREDIENT DATA
+  // ==================================================
+
+  // Stores all ingredients added by the user.
   ingredients = signal<Ingredient[]>([]);
 
+  // Available measurement units.
+  unitList = ['gram', 'piece', 'ml'];
+
+
+  // ==================================================
+  // INGREDIENT INPUT STATE
+  // ==================================================
+
+  // Current ingredient name and amount.
+  ingredient: string = '';
+  amount: number = 100;
+
+  // Displayed unit and its stored representation.
+  usedUnit = 'gram';
+  savedUnit = 'g';
+
+  // Controls the visibility of the unit dropdown.
+  unitIsShown = signal(false);
+
+
+  // ==================================================
+  // INGREDIENT EDIT STATE
+  // ==================================================
+
+  // Identifies the ingredient currently being edited.
+  // A null value indicates that no ingredient is being edited.
+  editItemId = signal<string | null>(null);
+
+  // Temporary amount used during editing.
+  editAmount: number = 100;
+
+  // Displayed and stored units during editing.
+  usedEditUnit = 'gram';
+  savedEditUnit = 'g';
+
+  // Controls the visibility of the edit unit dropdown.
+  editUnitisShown = signal(false);
+
+
+  // ==================================================
+  // UNIT SELECTION
+  // ==================================================
+
+  /**
+   * Updates the selected unit for a new ingredient.
+   * Converts the displayed unit into its stored representation.
+   *
+   * @param clickedUnit - The unit selected by the user.
+   */
   setUnitValue(clickedUnit: string) {
-    this.usedUnit = clickedUnit
+    this.usedUnit = clickedUnit;
+
     switch (clickedUnit) {
       case 'gram':
         this.savedUnit = 'g';
@@ -40,8 +89,15 @@ export class GenerateRecipe {
     }
   }
 
-    setEditUnitValue(clickedUnit: string) {
-    this.usedEditUnit = clickedUnit
+  /**
+   * Updates the selected unit of the ingredient being edited.
+   * Stores the new unit temporarily until the changes are saved.
+   *
+   * @param clickedUnit - The unit selected during editing.
+   */
+  setEditUnitValue(clickedUnit: string) {
+    this.usedEditUnit = clickedUnit;
+
     switch (clickedUnit) {
       case 'gram':
         this.savedEditUnit = 'g';
@@ -57,26 +113,114 @@ export class GenerateRecipe {
     }
   }
 
+
+  // ==================================================
+  // INGREDIENT MANAGEMENT
+  // ==================================================
+
+  /**
+   * Adds a new ingredient to the ingredient list.
+   * Generates a unique ID to identify the ingredient
+   * during editing and deletion.
+   */
   addIngredient() {
     this.ingredients.update((items) => [
       ...items,
       {
+        id: crypto.randomUUID(),
         ingredient: this.ingredient,
         amount: this.amount,
         unit: this.savedUnit,
       },
     ]);
-    console.log(this.ingredients());
   }
 
-editIngredient() {
-  document.startViewTransition(() => {
-    this.editOpen.update(value => !value);
-  });
-}
+  /**
+   * Activates edit mode for the selected ingredient.
+   * Copies the existing values into temporary edit variables
+   * without modifying the original ingredient.
+   *
+   * Uses the View Transition API to animate the layout change.
+   *
+   * @param editItem - The ingredient selected for editing.
+   */
+  editIngredient(editItem: Ingredient) {
+    document.startViewTransition(() => {
+      this.editAmount = editItem.amount;
+      this.savedEditUnit = editItem.unit;
 
-  deleteIngredient () {
-    //TODO
-    console.log("DELETE");
+      // Convert the stored unit into its display value.
+      switch (editItem.unit) {
+        case 'g':
+          this.usedEditUnit = 'gram';
+          break;
+
+        case '':
+          this.usedEditUnit = 'piece';
+          break;
+
+        case 'ml':
+          this.usedEditUnit = 'ml';
+          break;
+      }
+
+      // Activate edit mode for the selected ingredient.
+      this.editItemId.set(editItem.id);
+    });
+  }
+
+  /**
+   * Saves the modified amount and unit of the active ingredient.
+   * Updates only the ingredient matching the current edit ID.
+   * All other ingredients remain unchanged.
+   *
+   * Deactivates edit mode after saving and animates
+   * the resulting layout change.
+   */
+  saveIngredient() {
+    document.startViewTransition(() => {
+      this.ingredients.update((items) =>
+        items.map((ingredient) =>
+          ingredient.id === this.editItemId()
+            ? {
+                ...ingredient,
+                amount: this.editAmount,
+                unit: this.savedEditUnit,
+              }
+            : ingredient,
+        ),
+      );
+
+      // Reset the active edit ID to exit edit mode.
+      this.editItemId.set(null);
+    });
+  }
+
+  /**
+   * Removes an ingredient from the ingredient list
+   * by filtering out the matching unique ID.
+   *
+   * @param deleteItem - The ID of the ingredient to remove.
+   */
+  deleteIngredient(deleteItem: string) {
+    this.ingredients.update((items) =>
+      items.filter((ingredient) => ingredient.id != deleteItem)
+    );
+  }
+
+
+  // ==================================================
+  // UI INTERACTIONS & ANIMATIONS
+  // ==================================================
+
+  /**
+   * Toggles the visibility of the edit unit dropdown.
+   * Uses the View Transition API to smoothly animate
+   * the resulting layout changes.
+   */
+  toggleEditDropdown() {
+    document.startViewTransition(() => {
+      this.editUnitisShown.update((value) => !value);
+    });
   }
 }

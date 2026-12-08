@@ -23,7 +23,7 @@
             </div>
 
             <div class="ingredients-container-serving-size">
-              <p>Serving size</p>
+              <p class="serving-size-text">Serving size</p>
               <div class="serving-size-input-section">
                 <input
                   placeholder="1000"
@@ -79,82 +79,87 @@
           <div class="ingredients-container ingredients-container--list">
             <p>List of your Ingredients</p>
             <ul class="ingredients-list">
+              @for (item of ingredients(); track item.id) {
+                <li class="list-item" [class.onEdit]="editItemId() === item.id">
+                  <div class="ingredients-list-item">
+                    <div
+                      class="list-item-content"
+                      [style.view-transition-name]="'ingredient-content-' + item.id"
+                    >
+                      @if (editItemId() === item.id) {
+                        <div class="handle-edit-ingrdeints-in-mobile">
+                          <input
+                            placeholder="1000"
+                            class="input-ingredient-style input-ingredient-style--amount"
+                            type="text"
+                            [(ngModel)]="editAmount"
+                          />
 
-              @for (item of ingredients(); track item.ingredient) {
-                <li class="list-item" [class.onEdit]="editOpen()">
-                <div class="ingredients-list-item">
-                  <div class="list-item-content">
-                    @if (editOpen()) {
-                        <input
-                          placeholder="1000"
-                          class="input-ingredient-style input-ingredient-style--amount"
-                          type="text"
-                          [(ngModel)]="amount"
-                        />
-
-                        <div class="choose-unit">
-                          <button
-                            (click)="editUnitisShown.set(!editUnitisShown())"
-                            [class.isActive]="editUnitisShown()"
-                            type="button"
-                            class="unit-dropdown"
-                          >
-                            <span class="current-unit">
-                              {{ usedEditUnit }}
-                              <img
-                                class="dropdown-img"
-                                src="/assets/images/arrow_drop_down.svg"
-                                alt="arrow-dropdown"
-                            /></span>
-                          </button>
-                          @if (editUnitisShown()) {
-                            <ul
-                              class="show-unit-list"
+                          <div class="choose-unit">
+                            <button
+                              (click)="toggleEditDropdown()"
                               [class.isActive]="editUnitisShown()"
-                              animate.enter="dropdown-enter"
-                              animate.leave="dropdown-leave"
+                              type="button"
+                              class="unit-dropdown"
                             >
-                              @for (unit of unitList; track unit) {
-                                <li
-                                  class="unit-list"
-                                  (click)="editUnitisShown.set(!editUnitisShown); setEditUnitValue(unit)"
-                                >
-                                  {{ unit }}
-                                </li>
-                              }
-                            </ul>
-                          }
-                      </div>
-                    } @else {
-                      <span class="igredient-amount">{{item.amount}}</span>
-                      <span class="igredient-unit">{{item.unit}}</span>
-                    }
-                    <span class="igredient-ingredient">{{item.ingredient}}</span>
-                  </div>
-                  <div class="list-item-img">
-                    <img
-                      (click)="editIngredient()"
-                      class="ingredients-edit-img"
-                      src="/assets/images/edit.svg"
-                      alt="edit"
-                    />
-                    <img
-                      (click)="deleteIngredient()"
-                      class="ingredients-edit-img"
-                      src="/assets/images/delete.svg"
-                      alt="delete"
-                    />
-                  </div>
-                </div>
-              </li>
+                              <span class="current-unit">
+                                {{ usedEditUnit }}
+                                <img
+                                  class="dropdown-img"
+                                  src="/assets/images/arrow_drop_down.svg"
+                                  alt="arrow-dropdown"
+                              /></span>
+                            </button>
+                            @if (editUnitisShown()) {
+                              <ul class="show-unit-list" [class.isActive]="editUnitisShown()">
+                                @for (unit of unitList; track unit) {
+                                  <li
+                                    class="unit-list"
+                                    (click)="toggleEditDropdown(); setEditUnitValue(unit)"
+                                  >
+                                    {{ unit }}
+                                  </li>
+                                }
+                              </ul>
+                            }
+                          </div>
+                        </div>
+                      } @else {
+                        <span class="igredient-amount">{{ item.amount }}</span>
+                        <span class="igredient-unit">{{ item.unit }}</span>
+                      }
+                      <span class="igredient-ingredient">{{ item.ingredient }}</span>
+                    </div>
+                    <div
+                      class="list-item-img"
+                      [style.view-transition-name]="'ingredient-icons-' + item.id"
+                    >
+                      @if (editItemId() === item.id) {
+                        <img
+                          (click)="saveIngredient()"
+                          class="ingredients-edit-img"
+                          src="/assets/images/check.svg"
+                          alt="save"
+                        />
+                      } @else {
+                        <img
+                          (click)="editIngredient(item)"
+                          class="ingredients-edit-img"
+                          src="/assets/images/edit.svg"
+                          alt="edit"
+                        />
+                      }
 
+                      <img
+                        (click)="deleteIngredient(item.id)"
+                        class="ingredients-edit-img"
+                        src="/assets/images/delete.svg"
+                        alt="delete"
+                      />
+                    </div>
+                  </div>
+                </li>
               }
-
-
-
-              
-
-              
             </ul>
           </div>
         </section>
@@ -165,9 +170,3 @@
     </div>
   </div>
 </main>
-
-<!--########## 
-        TODO Die linke seite unabhängig in der höhe machen von der rechten und die rechte mindestens eine höhe x die sich ausbaut
-        
-        
-        ########## -->s
