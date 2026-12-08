@@ -35,12 +35,22 @@
 .generate-recipe-ingredients-section {
   display: flex;
   justify-content: space-between;
+  align-items: flex-start;
   gap: 32px;
 }
 
 .generate-recipe-ingredients-section > section {
   flex: 1;
   min-width: 0;
+}
+
+.generate-recipe-ingredients-add {
+  height: 260px;
+}
+
+.generate-recipe-ingredients-list {
+  min-height: 160px;
+  height: auto;
 }
 
 .generate-recipe-ingredients-style {

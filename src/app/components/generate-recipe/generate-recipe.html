@@ -11,7 +11,7 @@
       <!--########## Igredients ########## -->
       <div class="generate-recipe-ingredients-section">
         <!--########## Add ingrdeient ########## -->
-        <section class="generate-recipe-ingredients-add generate-recipe-ingredients-style add-ingredient">
+        <section class="generate-recipe-ingredients-add generate-recipe-ingredients-style">
           <div class="ingredients-container">
             <div class="ingredients-container-ingredients">
               <p>Ingredient</p>
@@ -79,7 +79,9 @@
           <div class="ingredients-container ingredients-container--list">
             <p>List of your Ingredients</p>
             <ul class="ingredients-list">
-              <li class="list-item" [class.onEdit]="editOpen()">
+
+              @for (item of ingredients(); track item.ingredient) {
+                <li class="list-item" [class.onEdit]="editOpen()">
                 <div class="ingredients-list-item">
                   <div class="list-item-content">
                     @if (editOpen()) {
@@ -124,10 +126,10 @@
                           }
                       </div>
                     } @else {
-                      <span class="igredient-amount">260</span>
-                      <span class="igredient-unit">Unit</span>
+                      <span class="igredient-amount">{{item.amount}}</span>
+                      <span class="igredient-unit">{{item.unit}}</span>
                     }
-                    <span class="igredient-ingredient">Cherrytomates</span>
+                    <span class="igredient-ingredient">{{item.ingredient}}</span>
                   </div>
                   <div class="list-item-img">
                     <img
@@ -145,6 +147,14 @@
                   </div>
                 </div>
               </li>
+
+              }
+
+
+
+              
+
+              
             </ul>
           </div>
         </section>
