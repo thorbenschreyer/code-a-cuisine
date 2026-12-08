@@ -19,6 +19,7 @@
                 class="input-ingredient-style input-ingredient"
                 type="text"
                 [(ngModel)]="ingredient"
+                (ngModelChange)="checkRequestValidity()"
               />
             </div>
 
@@ -30,6 +31,7 @@
                   class="input-ingredient-style input-ingredient-style--amount"
                   type="text"
                   [(ngModel)]="amount"
+                  (ngModelChange)="checkRequestValidity()"
                 />
 
                 <div class="choose-unit">
@@ -66,14 +68,17 @@
                   }
                 </div>
 
-                <button class="add-btn" (click)="addIngredient()">
+                <button
+                  class="add-btn"
+                  [disabled]="errorMessage() !== null || !ingredient.trim()"
+                  (click)="addIngredient()"
+                >
                   <img class="add-btn--img" src="/assets/images/add-icon.svg" alt="add" />
                 </button>
               </div>
             </div>
           </div>
         </section>
-
         <!--########## List of ingrdients ########## -->
         <section class="generate-recipe-ingredients-list generate-recipe-ingredients-style">
           <div class="ingredients-container ingredients-container--list">
@@ -93,6 +98,7 @@
                             class="input-ingredient-style input-ingredient-style--amount"
                             type="text"
                             [(ngModel)]="editAmount"
+                            (ngModelChange)="checkRequestValidity()"
                           />
 
                           <div class="choose-unit">
@@ -135,12 +141,18 @@
                       [style.view-transition-name]="'ingredient-icons-' + item.id"
                     >
                       @if (editItemId() === item.id) {
-                        <img
+                        <button
+                          type="button"
+                          class="btn"
+                          [disabled]="errorMessage() !== null || !ingredient.trim()"
                           (click)="saveIngredient()"
-                          class="ingredients-edit-img"
-                          src="/assets/images/check.svg"
-                          alt="save"
-                        />
+                        >
+                          <img
+                            class="ingredients-editsave-img"
+                            src="/assets/images/check.svg"
+                            alt="save"
+                          />
+                        </button>
                       } @else {
                         <img
                           (click)="editIngredient(item)"
@@ -164,13 +176,20 @@
           </div>
         </section>
       </div>
+      @if (errorMessage()) {
+        <p class="information-text">
+          {{ errorMessage() }}
+        </p>
+      }
       <span class="generate-recipe-button-area">
-        <button 
-        class="btn btn--green btn-size"
-        [disabled]="ingredients().length < 3"
-        >Next Step</button>
+        <button class="btn btn--green btn-size" [disabled]="ingredients().length < 3"
+        (click)="nextStep()">
+          Next Step
+        </button>
         @if (ingredients().length < 3) {
-          <p class="information-text">Please add {{ 3 - ingredients().length }} more ingredient(s).</p>
+          <p class="information-text">
+            Please add {{ 3 - ingredients().length }} more ingredient(s).
+          </p>
         }
       </span>
     </div>

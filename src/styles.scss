@@ -18,7 +18,7 @@ a {
 input {
   border: none;
   height: 36px;
-  padding-left: 16px;
+  padding-left: 8px;
   font-size: 18px;
   color: rgba(16, 49, 11, 1);
 
@@ -124,6 +124,7 @@ input {
     background-color: rgba(57, 96, 57, 1);
     color: rgba(250, 240, 230, 1);
     transition: ease-in-out 125ms;
+    cursor: pointer;
 
     &:hover {
       background-color: rgba(5, 94, 5, 1);

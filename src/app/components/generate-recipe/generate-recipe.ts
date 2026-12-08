@@ -3,6 +3,7 @@ import { FormsModule } from '@angular/forms';
 import { Router, RouterLink } from '@angular/router';
 
 import { Ingredient } from '../../interfaces/ingredient';
+import { RecipeGenerationService } from '../../services/recipe-generation';
 
 @Component({
   selector: 'app-generate-recipe',
@@ -11,13 +12,18 @@ import { Ingredient } from '../../interfaces/ingredient';
   styleUrls: ['./generate-recipe.scss', './generate-recipe-resp.scss'],
 })
 export class GenerateRecipe {
-  private router = inject(Router)
+  // ==================================================
+  // DEPENDENCY INJECTION
+  // ==================================================
+  private router = inject(Router);
+  private recipeService = inject(RecipeGenerationService);
+
   // ==================================================
   // INGREDIENT DATA
   // ==================================================
 
   // Stores all ingredients added by the user.
-  ingredients = signal<Ingredient[]>([]);
+  ingredients = this.recipeService.ingredients;
 
   // Available measurement units.
   unitList = ['gram', 'piece', 'ml'];
@@ -44,6 +50,7 @@ export class GenerateRecipe {
   // Identifies the ingredient currently being edited.
   // A null value indicates that no ingredient is being edited.
   editItemId = signal<string | null>(null);
+  errorMessage = signal<string | null>(null);
 
   // Temporary amount used during editing.
   editAmount: number = 100;
@@ -126,6 +133,7 @@ export class GenerateRecipe {
         unit: this.savedUnit,
       },
     ]);
+    this.ingredient = ""
   }
 
   /**
@@ -212,5 +220,52 @@ export class GenerateRecipe {
     document.startViewTransition(() => {
       this.editUnitisShown.update((value) => !value);
     });
+  }
+
+  // ==================================================
+  // INGREDIENT VALIDATION
+  // ==================================================
+
+  /**
+   * Validates the ingredient name and amount.
+   *
+   * @param amount - The entered ingredient amount.
+   * @param ingredient - The entered ingredient name.
+   * @returns An error message or null if the input is valid.
+   */
+  validateRequest(
+    amount: number | string,
+    ingredient: string,
+    editAmount: number | string,
+  ): string | null {
+    const ingredientRegex = /^\p{L}{2,}(?:[ -]\p{L}+)*$/u;
+    const amountRegex = /^\d+([.,]\d+)?$/;
+
+    if (!ingredientRegex.test(ingredient.trim())) {
+      return 'Please enter a valid ingredient name.';
+    }
+
+    if (!amountRegex.test(String(amount)) || !amountRegex.test(String(editAmount))) {
+      return 'Please enter a valid amount.';
+    }
+
+    if (Number(String(amount).replace(',', '.')) <= 0) {
+      return 'The amount must be greater than zero.';
+    }
+
+    return null;
+  }
+
+  /**
+   * Validates the current input and updates the error state.
+   */
+  checkRequestValidity() {
+    const error = this.validateRequest(this.amount, this.ingredient, this.editAmount);
+
+    this.errorMessage.set(error);
+  }
+
+  nextStep() {
+    this.router.navigate(['/preferences'])
   }
 }
