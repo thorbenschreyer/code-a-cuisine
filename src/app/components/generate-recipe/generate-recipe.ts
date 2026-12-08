@@ -1,6 +1,6 @@
-import { Component, signal } from '@angular/core';
+import { Component, inject, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
-import { RouterLink } from '@angular/router';
+import { Router, RouterLink } from '@angular/router';
 
 import { Ingredient } from '../../interfaces/ingredient';
 
@@ -8,13 +8,10 @@ import { Ingredient } from '../../interfaces/ingredient';
   selector: 'app-generate-recipe',
   imports: [FormsModule, RouterLink],
   templateUrl: './generate-recipe.html',
-  styleUrls: [
-    './generate-recipe.scss',
-    './generate-recipe-resp.scss'
-  ],
+  styleUrls: ['./generate-recipe.scss', './generate-recipe-resp.scss'],
 })
 export class GenerateRecipe {
-
+  private router = inject(Router)
   // ==================================================
   // INGREDIENT DATA
   // ==================================================
@@ -24,7 +21,6 @@ export class GenerateRecipe {
 
   // Available measurement units.
   unitList = ['gram', 'piece', 'ml'];
-
 
   // ==================================================
   // INGREDIENT INPUT STATE
@@ -40,7 +36,6 @@ export class GenerateRecipe {
 
   // Controls the visibility of the unit dropdown.
   unitIsShown = signal(false);
-
 
   // ==================================================
   // INGREDIENT EDIT STATE
@@ -59,7 +54,6 @@ export class GenerateRecipe {
 
   // Controls the visibility of the edit unit dropdown.
   editUnitisShown = signal(false);
-
 
   // ==================================================
   // UNIT SELECTION
@@ -112,7 +106,6 @@ export class GenerateRecipe {
         break;
     }
   }
-
 
   // ==================================================
   // INGREDIENT MANAGEMENT
@@ -203,11 +196,8 @@ export class GenerateRecipe {
    * @param deleteItem - The ID of the ingredient to remove.
    */
   deleteIngredient(deleteItem: string) {
-    this.ingredients.update((items) =>
-      items.filter((ingredient) => ingredient.id != deleteItem)
-    );
+    this.ingredients.update((items) => items.filter((ingredient) => ingredient.id != deleteItem));
   }
-
 
   // ==================================================
   // UI INTERACTIONS & ANIMATIONS

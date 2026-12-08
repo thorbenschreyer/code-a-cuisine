@@ -2,27 +2,29 @@
                 General
 ########################################## */
 
-body, h1, h2 {
-    font-family: 'Qicksand-Regular';
-    margin: 0px;
-    padding: 0px;
+body,
+h1,
+h2 {
+  font-family: 'Qicksand-Regular';
+  margin: 0px;
+  padding: 0px;
 }
 
 a {
-    text-decoration: none;
-    color: unset;
+  text-decoration: none;
+  color: unset;
 }
 
 input {
-    border: none;
-    height: 36px;
-    padding-left: 16px;
-    font-size: 18px;
-    color: rgba(16, 49, 11, 1);
+  border: none;
+  height: 36px;
+  padding-left: 16px;
+  font-size: 18px;
+  color: rgba(16, 49, 11, 1);
 
-    &::placeholder {
-        color: rgba(16, 49, 11, 0.3);
-    }
+  &::placeholder {
+    color: rgba(16, 49, 11, 0.3);
+  }
 }
 
 .main-page-green {
@@ -38,7 +40,7 @@ input {
   height: 100vh;
   width: 100vw;
   color: rgba(16, 49, 11, 1);
-  background-color: rgba(255, 255, 255, 1)
+  background-color: rgba(255, 255, 255, 1);
 }
 
 ::view-transition-group(*) {
@@ -46,49 +48,48 @@ input {
   animation-timing-function: ease-in-out;
 }
 
-
 /* ##########################################
                 FONTS
 ########################################## */
 
 @font-face {
-    font-family: 'Quicksand-Regular';
-    src: url(/assets/Font/Quicksand-Regular.ttf);
+  font-family: 'Quicksand-Regular';
+  src: url(/assets/Font/Quicksand-Regular.ttf);
 }
 
 @font-face {
-    font-family: 'Quicksand-Light';
-    src: url(/assets/Font/Quicksand-Light.ttf);
+  font-family: 'Quicksand-Light';
+  src: url(/assets/Font/Quicksand-Light.ttf);
 }
 
 @font-face {
-    font-family: 'Quicksand-Medium';
-    src: url(/assets/Font/Quicksand-Medium.ttf);
+  font-family: 'Quicksand-Medium';
+  src: url(/assets/Font/Quicksand-Medium.ttf);
 }
 
 @font-face {
-    font-family: 'Quicksand-SemiBold';
-    src: url(/assets/Font/Quicksand-SemiBold.ttf);
+  font-family: 'Quicksand-SemiBold';
+  src: url(/assets/Font/Quicksand-SemiBold.ttf);
 }
 
 @font-face {
-    font-family: 'Quicksand-Bold';
-    src: url(/assets/Font/Quicksand-Bold.ttf);
+  font-family: 'Quicksand-Bold';
+  src: url(/assets/Font/Quicksand-Bold.ttf);
 }
 
 @font-face {
-    font-family: 'Ubuntu-Regular';
-    src: url(/assets/Font/Ubuntu-Regular.ttf);
+  font-family: 'Ubuntu-Regular';
+  src: url(/assets/Font/Ubuntu-Regular.ttf);
 }
 
 @font-face {
-    font-family: 'Ubuntu-Medium';
-    src: url(/assets/Font/Ubuntu-Medium.ttf);
+  font-family: 'Ubuntu-Medium';
+  src: url(/assets/Font/Ubuntu-Medium.ttf);
 }
 
 @font-face {
-    font-family: 'Ubuntu-Bold';
-    src: url(/assets/Font/Ubuntu-Bold.ttf);
+  font-family: 'Ubuntu-Bold';
+  src: url(/assets/Font/Ubuntu-Bold.ttf);
 }
 
 /* ##########################################
@@ -96,40 +97,38 @@ input {
 ########################################## */
 
 .btn {
-    background-color: unset;
-    border: unset;
-    cursor: pointer;
-    padding: 8px 16px;
-    font-family: 'Quicksand-SemiBold';
-    transition: ease-out 300ms;
+  background-color: unset;
+  border: unset;
+  cursor: pointer;
+  padding: 8px 16px;
+  font-family: 'Quicksand-SemiBold';
+  transition: ease-out 300ms;
 
-    &--creme {
-        background-color: rgba(250, 240, 230, 1);
-        color: rgba(0, 128, 0, 1);
+  &:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+  }
 
-        &:hover {
-            font-family: 'Quicksand-Bold';
-            transform: scale(1.03);
-            background-color: rgba(250, 224, 198, 1);
-        }
+  &--creme {
+    background-color: rgba(250, 240, 230, 1);
+    color: rgba(0, 128, 0, 1);
+
+    &:hover {
+      font-family: 'Quicksand-Bold';
+      transform: scale(1.03);
+      background-color: rgba(250, 224, 198, 1);
     }
+  }
 
-    &--green {
-        background-color: rgba(57, 96, 57, 1);
-        color: rgba(250, 240, 230, 1);
-        transition: ease-in-out 125ms;
+  &--green {
+    background-color: rgba(57, 96, 57, 1);
+    color: rgba(250, 240, 230, 1);
+    transition: ease-in-out 125ms;
 
-        &:hover {
-            background-color: rgba(5, 94, 5, 1);
-            color: rgba(255, 255, 255, 1);
-            scale: 1.02;
-        }
+    &:hover {
+      background-color: rgba(5, 94, 5, 1);
+      color: rgba(255, 255, 255, 1);
+      scale: 1.02;
     }
+  }
 }
-
-
-
-
-/* ##########################################
-                Logo
-########################################## */

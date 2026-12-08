@@ -165,7 +165,13 @@
         </section>
       </div>
       <span class="generate-recipe-button-area">
-        <button class="btn btn--green">Next Step</button>
+        <button 
+        class="btn btn--green btn-size"
+        [disabled]="ingredients().length < 3"
+        >Next Step</button>
+        @if (ingredients().length < 3) {
+          <p class="information-text">Please add {{ 3 - ingredients().length }} more ingredient(s).</p>
+        }
       </span>
     </div>
   </div>
