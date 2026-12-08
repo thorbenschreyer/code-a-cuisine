@@ -10,7 +10,7 @@ import { RouterLink } from '@angular/router';
   styleUrls: ['./generate-recipe.scss', './generate-recipe-resp.scss'],
 })
 export class GenerateRecipe {
-  unitList = ['gram', 'pice', 'ml'];
+  unitList = ['gram', 'piece', 'ml'];
   usedUnit = "gram";
   savedUnit = "g"
   usedEditUnit = "gram";
@@ -19,7 +19,7 @@ export class GenerateRecipe {
   editUnitisShown = signal(false)
   ingredient: string = '';
   amount: number = 100;
-  eidtOpen = signal(false)
+  editOpen = signal(false)
 
   ingredients = signal<Ingredient[]>([]);
 
@@ -30,7 +30,7 @@ export class GenerateRecipe {
         this.savedUnit = 'g';
         break;
 
-      case 'pice':
+      case 'piece':
         this.savedUnit = '';
         break;
 
@@ -47,7 +47,7 @@ export class GenerateRecipe {
         this.savedEditUnit = 'g';
         break;
 
-      case 'pice':
+      case 'piece':
         this.savedEditUnit = '';
         break;
 
@@ -71,7 +71,7 @@ export class GenerateRecipe {
 
 editIngredient() {
   document.startViewTransition(() => {
-    this.eidtOpen.update(value => !value);
+    this.editOpen.update(value => !value);
   });
 }
 

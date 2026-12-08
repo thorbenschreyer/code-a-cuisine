@@ -79,10 +79,10 @@
           <div class="ingredients-container ingredients-container--list">
             <p>List of your Ingredients</p>
             <ul class="ingredients-list">
-              <li class="list-item" [class.onEdit]="eidtOpen()">
+              <li class="list-item" [class.onEdit]="editOpen()">
                 <div class="ingredients-list-item">
                   <div class="list-item-content">
-                    @if (eidtOpen()) {
+                    @if (editOpen()) {
                         <input
                           placeholder="1000"
                           class="input-ingredient-style input-ingredient-style--amount"
