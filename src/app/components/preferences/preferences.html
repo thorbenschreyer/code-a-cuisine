@@ -1,43 +1,133 @@
 <div class="preferences-main">
-    <header class="preferences-header">
-        <img routerLink="/" src="/assets/images/logo-green.svg" alt="Main-Logo">
-        <p class="back-to-ingredients" routerLink="/generate"><img src="/assets/images/arrow-left-green.svg" alt="Arrow-Left">Ingredients</p>
-    </header>
-    <!-- ############ Choose Portions and Persons ############ -->
-    <section class="edit-preferences">
-        <h1>Choose your preferences</h1>
+  <header class="preferences-header">
+    <img routerLink="/" src="/assets/images/logo-green.svg" alt="Main-Logo" />
+    <p class="back-to-ingredients" routerLink="/generate">
+      <img src="/assets/images/arrow-left-green.svg" alt="Arrow-Left" />Ingredients
+    </p>
+  </header>
+  <!-- ############ Choose Portions and Persons ############ -->
+  <section class="edit-preferences">
+    <h1>Choose your preferences</h1>
 
-        <section class="portion-and-person-section">
-            <!-- ############ Choose Portions ############ -->
-            <div class="portion-and-person-style">
-                <p class="portion-and-person-text">How many portions you need?</p>
-                
-                <div class="choose-value">
-                    <img (click)="removeAmount(portions)" class="more-or-less-img" src="/assets/images/minus.svg" alt="minus">
-                    <p class="amount-text"><span class="amount">{{ portions() }}</span> Portions</p>
-                    <img (click)="addAmount(portions)" class="more-or-less-img" src="/assets/images/plus.svg" alt="plus">
-                </div>
-            </div>
-            <!-- ############ Choose Persons ############ -->
-            <div class="portion-and-person-style">
-                <p class="portion-and-person-text">How many are cooking?</p>
-                
-                <div class="choose-value">
-                    <img (click)="removeAmount(persons)" class="more-or-less-img" src="/assets/images/minus.svg" alt="minus">
-                    <p class="amount-text"> <span class="amount">{{ persons() }}</span> Persons</p>
-                    <img (click)="addAmount(persons)" class="more-or-less-img" src="/assets/images/plus.svg" alt="plus">
-                </div>
-            </div>
-        </section>
+    <section class="portion-and-person-section">
+      <!-- ############ Choose Portions ############ -->
+      <div class="portion-and-person-style">
+        <p class="portion-and-person-text">How many portions you need?</p>
 
-        <!-- ############ Advanced preferences ############ -->
-         <section class="advanced-preferences">
+        <div class="choose-value">
+          <img
+            (click)="removeAmount(portions)"
+            class="more-or-less-img"
+            src="/assets/images/minus.svg"
+            alt="minus"
+          />
+          <p class="amount-text">
+            <span class="amount">{{ portions() }}</span> Portions
+          </p>
+          <img
+            (click)="addAmount(portions)"
+            class="more-or-less-img"
+            src="/assets/images/plus.svg"
+            alt="plus"
+          />
+        </div>
+      </div>
+      <!-- ############ Choose Persons ############ -->
+      <div class="portion-and-person-style">
+        <p class="portion-and-person-text">How many are cooking?</p>
 
-         </section>
-
+        <div class="choose-value">
+          <img
+            (click)="removeAmount(persons)"
+            class="more-or-less-img"
+            src="/assets/images/minus.svg"
+            alt="minus"
+          />
+          <p class="amount-text">
+            <span class="amount">{{ persons() }}</span> Persons
+          </p>
+          <img
+            (click)="addAmount(persons)"
+            class="more-or-less-img"
+            src="/assets/images/plus.svg"
+            alt="plus"
+          />
+        </div>
+      </div>
     </section>
-    <div class="button-section">
-<button class="btn btn--green btn-generate">Generate a recipe</button>
-</div>
 
+    <!-- ############ Advanced preferences ############ -->
+    <section class="advanced-preferences">
+      <!-- ############ Cookingtime ############ -->
+      <div class="advanced-preferences-section">
+        <p><img src="/assets/images/clock.svg" alt="Clock" />Cooking time:</p>
+
+        <div class="badge-section">
+          @for (time of cookingTimeList; track time) {
+            <button
+              type="button"
+              class="badge"
+              [class.isActive]="selectedCookingTime() === time"
+              [attr.aria-pressed]="selectedCookingTime() === time"
+              (click)="setBadge(selectedCookingTime, time)"
+            >
+              {{ time }}
+            </button>
+            <p class="cooking-time">
+              @if (time === 'Quick') {
+                ab to 20min
+              }
+              @if (time === 'Medium') {
+                25-40min
+              }
+              @if (time === 'Complex') {
+                over 45min
+              }
+            </p>
+          }
+        </div>
+      </div>
+
+      <!-- ############ Cuisine ############ -->
+      <div class="advanced-preferences-section">
+        <p><img src="/assets/images/earth.svg" alt="Cuisine" />Cuisine</p>
+
+        <div class="badge-section">
+          @for (cuisine of cuisineList; track cuisine) {
+            <button
+              type="button"
+              class="badge"
+              [class.isActive]="selectedCuisine() === cuisine"
+              [attr.aria-pressed]="selectedCuisine() === cuisine"
+              (click)="setBadge(selectedCuisine, cuisine)"
+            >
+              {{ cuisine }}
+            </button>
+          }
+        </div>
+      </div>
+
+      <!-- ############ Diet preferences ############ -->
+      <div class="advanced-preferences-section">
+        <p><img src="/assets/images/fork_spoon.svg" alt="fork" />Diet preferences</p>
+
+        <div class="badge-section">
+          @for (diet of dietList; track diet) {
+            <button
+              type="button"
+              class="badge"
+              [class.isActive]="selectedDiet() === diet"
+              [attr.aria-pressed]="selectedDiet() === diet"
+              (click)="setBadge(selectedDiet, diet)"
+            >
+              {{ diet }}
+            </button>
+          }
+        </div>
+      </div>
+    </section>
+  </section>
+  <div class="button-section">
+    <button class="btn btn--green btn-generate">Generate a recipe</button>
+  </div>
 </div>
