@@ -186,9 +186,9 @@
         (click)="nextStep()">
           Next Step
         </button>
-        @if (ingredients().length < 3) {
+        @if (ingredients().length < 1) {
           <p class="information-text">
-            Please add {{ 3 - ingredients().length }} more ingredient(s).
+            Please add {{ 1 - ingredients().length }} more ingredient(s).
           </p>
         }
       </span>
