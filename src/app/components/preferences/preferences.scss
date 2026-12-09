@@ -1,0 +1,84 @@
+.preferences-main {
+  width: 100vw;
+  height: 100vh;
+}
+
+.preferences-header {
+  margin-left: 32px;
+  margin-top: 32px;
+
+  > img {
+    cursor: pointer;
+  }
+}
+
+.back-to-ingredients {
+  color: rgba(30, 85, 21, 1);
+  font-family: 'Quicksand-Medium';
+  display: flex;
+  align-items: center;
+  cursor: pointer;
+  > img {
+    margin-right: 8px;
+  }
+}
+
+.edit-preferences {
+  margin: 0 auto;
+  margin-top: 64px;
+  width: 720px;
+
+  > h1 {
+    color: rgba(16, 49, 11, 1);
+    font-family: 'Quicksand-SemiBold';
+    text-align: center;
+    margin-bottom: 32px;
+  }
+}
+
+.portion-and-person-section {
+  border: 1px solid red;
+  display: flex;
+  justify-content: space-between;
+}
+
+.portion-and-person-style {
+  margin: 0px 32px;
+}
+
+.portion-and-person-text {
+  color: rgba(16, 49, 11, 1);
+  font-family: 'Quicksand-Medium';
+  font-size: 20px;
+}
+
+.choose-value {
+  display: flex;
+
+  > img:first-child {
+    margin-right: 4px;
+  }
+  > img:last-child {
+    margin-left: 4px;
+  }
+}
+
+.amount-text {
+  color: rgba(16, 49, 11, 1);
+  font-family: 'Quicksand-Medium';
+  font-size: 20px;
+  display: flex;
+  align-items: center;
+  
+}
+
+.amount {
+  display: inline-block;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: rgba(57, 96, 57, 0.2);
+  width: 22px;
+  height: 20px;
+  margin-right: 8px;
+}

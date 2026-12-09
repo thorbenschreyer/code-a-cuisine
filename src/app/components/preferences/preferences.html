@@ -1,1 +1,42 @@
-<p>preferences works!</p>
+<div class="preferences-main">
+    <header class="preferences-header">
+        <img routerLink="/" src="/assets/images/logo-green.svg" alt="Main-Logo">
+        <p class="back-to-ingredients" routerLink="/generate"><img src="/assets/images/arrow-left-green.svg" alt="Arrow-Left">Ingredients</p>
+    </header>
+    <!-- ############ Choose Portions and Persons ############ -->
+    <section class="edit-preferences">
+        <h1>Choose your preferences</h1>
+
+        <section class="portion-and-person-section">
+            <!-- ############ Choose Portions ############ -->
+            <div class="portion-and-person-style">
+                <p class="portion-and-person-text">How many portions you need?</p>
+                
+                <div class="choose-value">
+                    <img (click)="removeAmount(portions)" class="more-or-less-img" src="/assets/images/minus.svg" alt="minus">
+                    <p class="amount-text"><span class="amount">{{ portions() }}</span> Portions</p>
+                    <img (click)="addAmount(portions)" class="more-or-less-img" src="/assets/images/plus.svg" alt="plus">
+                </div>
+            </div>
+            <!-- ############ Choose Persons ############ -->
+            <div class="portion-and-person-style">
+                <p class="portion-and-person-text">How many are cooking?</p>
+                
+                <div class="choose-value">
+                    <img (click)="removeAmount(persons)" class="more-or-less-img" src="/assets/images/minus.svg" alt="minus">
+                    <p class="amount-text"> <span class="amount">{{ persons() }}</span> Persons</p>
+                    <img (click)="addAmount(persons)" class="more-or-less-img" src="/assets/images/plus.svg" alt="plus">
+                </div>
+            </div>
+        </section>
+
+        <!-- ############ Advanced preferences ############ -->
+         <section>
+
+         </section>
+
+    </section>
+
+
+
+</div>

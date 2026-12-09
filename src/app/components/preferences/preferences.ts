@@ -1,9 +1,29 @@
-import { Component } from '@angular/core';
+import { Component, inject, signal, WritableSignal} from '@angular/core';
+import { RouterLink } from '@angular/router';
+import { RecipeGenerationService } from '../../services/recipe-generation';
 
 @Component({
   selector: 'app-preferences',
-  imports: [],
+  imports: [RouterLink],
   templateUrl: './preferences.html',
   styleUrl: './preferences.scss',
 })
-export class Preferences {}
+export class Preferences {
+
+  private recipeService = inject(RecipeGenerationService);
+  portions = this.recipeService.portions;
+  persons = this.recipeService.persons;
+
+  addAmount(typeOfAmount: WritableSignal<number>) {
+    typeOfAmount.update(value => value + 1)
+
+  }
+
+  removeAmount(typeOfAmount: WritableSignal<number>) {
+    if (typeOfAmount() > 1) {
+      typeOfAmount.update(value => value - 1)  
+    }
+  }
+
+  
+}

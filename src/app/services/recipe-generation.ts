@@ -15,5 +15,7 @@ export class RecipeGenerationService {
    * generation process.
    */
   ingredients = signal<Ingredient[]>([]);
+  persons = signal<number>(2);
+  portions = signal<number>(1);
 
 }
