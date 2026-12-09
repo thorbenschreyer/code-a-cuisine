@@ -58,12 +58,14 @@
 
     <!-- ############ Advanced preferences ############ -->
     <section class="advanced-preferences">
+        <div class="advanced-preferences-container">
       <!-- ############ Cookingtime ############ -->
       <div class="advanced-preferences-section">
-        <p><img src="/assets/images/clock.svg" alt="Clock" />Cooking time:</p>
+        <p class="advances-preferences-head"><img src="/assets/images/clock.svg" alt="Clock" />Cooking time:</p>
 
         <div class="badge-section">
           @for (time of cookingTimeList; track time) {
+            <div class="badge-with-text">
             <button
               type="button"
               class="badge"
@@ -84,13 +86,15 @@
                 over 45min
               }
             </p>
+            </div>
           }
+          
         </div>
       </div>
 
       <!-- ############ Cuisine ############ -->
       <div class="advanced-preferences-section">
-        <p><img src="/assets/images/earth.svg" alt="Cuisine" />Cuisine</p>
+        <p class="advances-preferences-head"><img src="/assets/images/earth.svg" alt="Cuisine" />Cuisine</p>
 
         <div class="badge-section">
           @for (cuisine of cuisineList; track cuisine) {
@@ -109,7 +113,7 @@
 
       <!-- ############ Diet preferences ############ -->
       <div class="advanced-preferences-section">
-        <p><img src="/assets/images/fork_spoon.svg" alt="fork" />Diet preferences</p>
+        <p class="advances-preferences-head"><img src="/assets/images/fork_spoon.svg" alt="fork" />Diet preferences</p>
 
         <div class="badge-section">
           @for (diet of dietList; track diet) {
@@ -124,6 +128,7 @@
             </button>
           }
         </div>
+      </div>
       </div>
     </section>
   </section>

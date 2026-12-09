@@ -20,9 +20,9 @@ export class Preferences {
   cuisineList = ['German', 'Italian', 'Indian', 'Japanese', 'Gourmet', 'Fusion'];
   dietList = ['Vegetarian', 'Vegan', 'Keto', 'No Preferences'];
 
-  setBadge(type: WritableSignal<string>, typeFromList: string) {
-    type.set(typeFromList);
-    console.log(typeFromList);
+  setBadge(type: WritableSignal<string>, value: string) {
+    type.set(value);
+    
   }
 
   addAmount(typeOfAmount: WritableSignal<number>) {
