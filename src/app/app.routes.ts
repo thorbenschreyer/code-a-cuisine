@@ -6,6 +6,7 @@ import { RecipeView } from './components/recipe-view/recipe-view';
 import { Recipes } from './components/recipes/recipes';
 import { Errorpage } from './components/errorpage/errorpage';
 import { GenerateRecipe } from './components/generate-recipe/generate-recipe';
+import { RecipeResults } from './components/recipe-results/recipe-results';
 
 export const routes: Routes = [
     {path: '', component:LandingPage},
@@ -14,6 +15,7 @@ export const routes: Routes = [
     {path: 'recipe-view/:recipeName', component:RecipeView},
     {path: 'recipes/:cuisineType', component:Recipes},
     {path: 'generate', component:GenerateRecipe},
+    {path: 'results', component:RecipeResults},
     
     {path: '**', component:Errorpage}
 ];
