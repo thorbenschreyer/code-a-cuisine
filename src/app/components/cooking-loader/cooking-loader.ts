@@ -1,4 +1,5 @@
-import { Component } from '@angular/core';
+import { Component, inject } from '@angular/core';
+import { RecipeGenerationService } from '../../services/recipe-generation';
 
 @Component({
   selector: 'app-cooking-loader',
@@ -6,4 +7,15 @@ import { Component } from '@angular/core';
   templateUrl: './cooking-loader.html',
   styleUrl: './cooking-loader.scss',
 })
-export class CookingLoader {}
+export class CookingLoader {
+
+  private recipeGenerationService = inject(RecipeGenerationService);
+
+  isGenerating = this.recipeGenerationService.isGenerating;
+  errorMessage = this.recipeGenerationService.errorMessage;
+
+  closeError() {
+    this.errorMessage.set(null);
+  }
+
+}

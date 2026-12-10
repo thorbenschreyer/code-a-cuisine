@@ -18,6 +18,7 @@ export class Preferences {
   selectedCuisine = this.recipeGenerationService.cuisine;
   selectedDiet = this.recipeGenerationService.diet;
   isGenerating = this.recipeGenerationService.isGenerating;
+  errorMessage = this.recipeGenerationService.errorMessage;
 
   cookingTimeList = ['Quick', 'Medium', 'Complex'];
   cuisineList = ['German', 'Italian', 'Indian', 'Japanese', 'Gourmet', 'Fusion'];
@@ -39,28 +40,31 @@ export class Preferences {
     typeOfAmount.update((value) => (value > 1 ? value - 1 : value));
   }
 
-  generateRecipe() {
+generateRecipe() {
+    if (this.isGenerating()) return;
+    this.errorMessage.set(null);
+    this.isGenerating.set(true);
     const recipeRequest = {
-      id: crypto.randomUUID(),
-      ingredients: this.ingredients(),
-      cooks: this.cooks(),
-      portions: this.portions(),
-      cookingTime: this.selectedCookingTime(),
-      cuisine: this.selectedCuisine(),
-      diet: this.selectedDiet(),
+        id: crypto.randomUUID(),
+        ingredients: this.ingredients(),
+        cooks: this.cooks(),
+        portions: this.portions(),
+        cookingTime: this.selectedCookingTime(),
+        cuisine: this.selectedCuisine(),
+        diet: this.selectedDiet(),
     };
-
-    console.log(recipeRequest);
-
- this.recipeGenerationService
-    .generateRecipe(recipeRequest)
-    .subscribe({
-      next: (response) => {
-        console.log('Response from n8n:', response);
-      },
-      error: (error) => {
-        console.error('Error from n8n:', error);
-      }
-    });
-}
+    this.recipeGenerationService.generateRecipe(recipeRequest).subscribe({
+            next: (response) => {this.isGenerating.set(false);},
+            error: (error) => {
+                if (error.status === 429) {
+                    if (error.error?.reason === 'IP_LIMIT_REACHED') {
+                        this.errorMessage.set('You have reached your daily recipe limit. Our chef will be ready for you again tomorrow!');
+                    } else if (error.error?.reason === 'GLOBAL_LIMIT_REACHED') {
+                        this.errorMessage.set('Our kitchen has reached its daily capacity. Come back tomorrow for more delicious recipes');
+                    } else {this.errorMessage.set('Our chef needs a little breather. Please try again in a moment.');}
+                } else {
+                    this.errorMessage.set('Something went wrong in our kitchen. Please try again later!');}
+                this.isGenerating.set(false);
+            }});
+          }
 }

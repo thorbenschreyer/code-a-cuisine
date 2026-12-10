@@ -31,6 +31,7 @@ export class RecipeGenerationService {
   cuisine = signal<string>('German');
   diet = signal<'Vegetarian' | 'Vegan' | 'Keto' | 'No Preferences' >('No Preferences');
   isGenerating = signal<boolean>(false);
+  errorMessage = signal<string | null>(null);
 
     generateRecipe(recipeRequest: InformationGenerateRecipe) {
     return this.http.post(this.webhookURL, recipeRequest);

@@ -1,16 +1,45 @@
 <div class="cooking-loader">
 
-  <img
-    src="images/animations/cooking.gif"
-    alt="Chef preparing your recipes"
-  />
+  @if (errorMessage()) {
 
-  <h2>We're cooking for you!</h2>
+    <!-- ########## Error State ########## -->
 
-  <p>Creating your personal recipes...</p>
+    <img
+      src="/assets/animation/cooking-closed.gif"
+      alt="Chef preparing your recipes"
+    />
 
-  <div class="loading-bar">
-    <div class="loading-progress"></div>
-  </div>
+    <h2>Oops! A little kitchen trouble.</h2>
+
+    <p class="error-text">
+      {{ errorMessage() }}
+    </p>
+
+    <button
+      type="button"
+      class="back-button"
+      (click)="closeError()"
+    >
+      Back to preferences
+    </button>
+
+  } @else if (isGenerating()) {
+
+    <!-- ########## Loading State ########## -->
+
+    <img
+      src="/assets/animation/cooking-animation.gif"
+      alt="Chef preparing your recipes"
+    />
+
+    <h2>We're cooking for you!</h2>
+
+    <p>Creating your personal recipes...</p>
+
+    <div class="loading-bar">
+      <div class="loading-progress"></div>
+    </div>
+
+  }
 
 </div>

@@ -58,84 +58,92 @@
 
     <!-- ############ Advanced preferences ############ -->
     <section class="advanced-preferences">
-        <div class="advanced-preferences-container">
-      <!-- ############ Cookingtime ############ -->
-      <div class="advanced-preferences-section">
-        <p class="advances-preferences-head"><img src="/assets/images/clock.svg" alt="Clock" />Cooking time:</p>
+      <div class="advanced-preferences-container">
+        <!-- ############ Cookingtime ############ -->
+        <div class="advanced-preferences-section">
+          <p class="advances-preferences-head">
+            <img src="/assets/images/clock.svg" alt="Clock" />Cooking time:
+          </p>
 
-        <div class="badge-section">
-          @for (time of cookingTimeList; track time) {
-            <div class="badge-with-text">
-            <button
-              type="button"
-              class="badge"
-              [class.isActive]="selectedCookingTime() === time"
-              [attr.aria-pressed]="selectedCookingTime() === time"
-              (click)="setBadge(selectedCookingTime, time)"
-            >
-              {{ time }}
-            </button>
-            <p class="cooking-time">
-              @if (time === 'Quick') {
-                ab to 20min
-              }
-              @if (time === 'Medium') {
-                25-40min
-              }
-              @if (time === 'Complex') {
-                over 45min
-              }
-            </p>
-            </div>
-          }
-          
+          <div class="badge-section">
+            @for (time of cookingTimeList; track time) {
+              <div class="badge-with-text">
+                <button
+                  type="button"
+                  class="badge"
+                  [class.isActive]="selectedCookingTime() === time"
+                  [attr.aria-pressed]="selectedCookingTime() === time"
+                  (click)="setBadge(selectedCookingTime, time)"
+                >
+                  {{ time }}
+                </button>
+                <p class="cooking-time">
+                  @if (time === 'Quick') {
+                    ab to 20min
+                  }
+                  @if (time === 'Medium') {
+                    25-40min
+                  }
+                  @if (time === 'Complex') {
+                    over 45min
+                  }
+                </p>
+              </div>
+            }
+          </div>
         </div>
-      </div>
 
-      <!-- ############ Cuisine ############ -->
-      <div class="advanced-preferences-section">
-        <p class="advances-preferences-head"><img src="/assets/images/earth.svg" alt="Cuisine" />Cuisine</p>
+        <!-- ############ Cuisine ############ -->
+        <div class="advanced-preferences-section">
+          <p class="advances-preferences-head">
+            <img src="/assets/images/earth.svg" alt="Cuisine" />Cuisine
+          </p>
 
-        <div class="badge-section">
-          @for (cuisine of cuisineList; track cuisine) {
-            <button
-              type="button"
-              class="badge"
-              [class.isActive]="selectedCuisine() === cuisine"
-              [attr.aria-pressed]="selectedCuisine() === cuisine"
-              (click)="setBadge(selectedCuisine, cuisine)"
-            >
-              {{ cuisine }}
-            </button>
-          }
+          <div class="badge-section">
+            @for (cuisine of cuisineList; track cuisine) {
+              <button
+                type="button"
+                class="badge"
+                [class.isActive]="selectedCuisine() === cuisine"
+                [attr.aria-pressed]="selectedCuisine() === cuisine"
+                (click)="setBadge(selectedCuisine, cuisine)"
+              >
+                {{ cuisine }}
+              </button>
+            }
+          </div>
         </div>
-      </div>
 
-      <!-- ############ Diet preferences ############ -->
-      <div class="advanced-preferences-section">
-        <p class="advances-preferences-head"><img src="/assets/images/fork_spoon.svg" alt="fork" />Diet preferences</p>
+        <!-- ############ Diet preferences ############ -->
+        <div class="advanced-preferences-section">
+          <p class="advances-preferences-head">
+            <img src="/assets/images/fork_spoon.svg" alt="fork" />Diet preferences
+          </p>
 
-        <div class="badge-section">
-          @for (diet of dietList; track diet) {
-            <button
-              type="button"
-              class="badge"
-              [class.isActive]="selectedDiet() === diet"
-              [attr.aria-pressed]="selectedDiet() === diet"
-              (click)="setBadge(selectedDiet, diet)"
-            >
-              {{ diet }}
-            </button>
-          }
+          <div class="badge-section">
+            @for (diet of dietList; track diet) {
+              <button
+                type="button"
+                class="badge"
+                [class.isActive]="selectedDiet() === diet"
+                [attr.aria-pressed]="selectedDiet() === diet"
+                (click)="setBadge(selectedDiet, diet)"
+              >
+                {{ diet }}
+              </button>
+            }
+          </div>
         </div>
-      </div>
       </div>
     </section>
   </section>
   <div class="button-section">
-    <button (click)="generateRecipe()" class="btn btn--green btn-generate">Generate a recipe</button>
+    <button (click)="generateRecipe()" class="btn btn--green btn-generate">
+      Generate a recipe
+    </button>
   </div>
 </div>
-@if (isGenerating()) {
+
+@if (isGenerating() || errorMessage()) {
   <app-cooking-loader />
 }
