@@ -11,7 +11,8 @@ import { RecipeGenerationService } from '../../services/recipe-generation';
 export class Preferences {
   private recipeService = inject(RecipeGenerationService);
   portions = this.recipeService.portions;
-  persons = this.recipeService.persons;
+  cooks = this.recipeService.cooks;
+  ingredients = this.recipeService.ingredients;
   selectedCookingTime = this.recipeService.cookingTime;
   selectedCuisine = this.recipeService.cuisine;
   selectedDiet = this.recipeService.diet;
@@ -22,18 +23,31 @@ export class Preferences {
 
   setBadge(type: WritableSignal<string>, value: string) {
     type.set(value);
-    
   }
 
   addAmount(typeOfAmount: WritableSignal<number>) {
     if (typeOfAmount === this.portions) {
-      typeOfAmount.update((value) => (value < 12 ? value : value + 1));
-    } else if (typeOfAmount === this.persons) {
-      typeOfAmount.update((value) => (value < 3 ? value : value + 1));
+      typeOfAmount.update((value) => (value < 12 ? value + 1 : value));
+    } else if (typeOfAmount === this.cooks) {
+      typeOfAmount.update((value) => (value < 3 ? value + 1 : value));
     }
   }
 
   removeAmount(typeOfAmount: WritableSignal<number>) {
     typeOfAmount.update((value) => (value > 1 ? value - 1 : value));
+  }
+
+  generateRecipe() {
+    const recipeRequest = {
+      id: crypto.randomUUID(),
+      ingredients: this.ingredients(),
+      cooks: this.cooks(),
+      portions: this.portions(),
+      cookingTime: this.selectedCookingTime(),
+      cuisine: this.selectedCuisine(),
+      diet: this.selectedDiet(),
+    };
+
+    console.log(recipeRequest);
   }
 }

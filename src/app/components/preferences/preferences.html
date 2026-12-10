@@ -5,7 +5,7 @@
       <img src="/assets/images/arrow-left-green.svg" alt="Arrow-Left" />Ingredients
     </p>
   </header>
-  <!-- ############ Choose Portions and Persons ############ -->
+  <!-- ############ Choose Portions and cooks ############ -->
   <section class="edit-preferences">
     <h1>Choose your preferences</h1>
 
@@ -32,22 +32,22 @@
           />
         </div>
       </div>
-      <!-- ############ Choose Persons ############ -->
+      <!-- ############ Choose cooks ############ -->
       <div class="portion-and-person-style">
         <p class="portion-and-person-text">How many are cooking?</p>
 
         <div class="choose-value">
           <img
-            (click)="removeAmount(persons)"
+            (click)="removeAmount(cooks)"
             class="more-or-less-img"
             src="/assets/images/minus.svg"
             alt="minus"
           />
           <p class="amount-text">
-            <span class="amount">{{ persons() }}</span> Persons
+            <span class="amount">{{ cooks() }}</span> Persons
           </p>
           <img
-            (click)="addAmount(persons)"
+            (click)="addAmount(cooks)"
             class="more-or-less-img"
             src="/assets/images/plus.svg"
             alt="plus"
@@ -133,6 +133,6 @@
     </section>
   </section>
   <div class="button-section">
-    <button class="btn btn--green btn-generate">Generate a recipe</button>
+    <button (click)="generateRecipe()" class="btn btn--green btn-generate">Generate a recipe</button>
   </div>
 </div>

@@ -9,6 +9,7 @@
 
   > img {
     cursor: pointer;
+    margin-bottom: 8px;
   }
 }
 
@@ -138,4 +139,12 @@
   padding: 6px 12px;
   color: rgba(30, 85, 21, 1);
   font-family: 'Quicksand-Medium';
+
+  &:hover {
+    background-color: rgba(250, 224, 198, 1);
+  }
+
+  &.isActive {
+    background-color: rgba(57, 96, 57, 0.2);
+  }
 }
