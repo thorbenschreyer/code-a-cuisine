@@ -1,21 +1,23 @@
 import { Component, inject, signal, WritableSignal } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { RecipeGenerationService } from '../../services/recipe-generation';
+import { CookingLoader } from '../cooking-loader/cooking-loader';
 
 @Component({
   selector: 'app-preferences',
-  imports: [RouterLink],
+  imports: [RouterLink, CookingLoader],
   templateUrl: './preferences.html',
   styleUrl: './preferences.scss',
 })
 export class Preferences {
-  private recipeService = inject(RecipeGenerationService);
-  portions = this.recipeService.portions;
-  cooks = this.recipeService.cooks;
-  ingredients = this.recipeService.ingredients;
-  selectedCookingTime = this.recipeService.cookingTime;
-  selectedCuisine = this.recipeService.cuisine;
-  selectedDiet = this.recipeService.diet;
+  private recipeGenerationService = inject(RecipeGenerationService);
+  portions = this.recipeGenerationService.portions;
+  cooks = this.recipeGenerationService.cooks;
+  ingredients = this.recipeGenerationService.ingredients;
+  selectedCookingTime = this.recipeGenerationService.cookingTime;
+  selectedCuisine = this.recipeGenerationService.cuisine;
+  selectedDiet = this.recipeGenerationService.diet;
+  isGenerating = this.recipeGenerationService.isGenerating;
 
   cookingTimeList = ['Quick', 'Medium', 'Complex'];
   cuisineList = ['German', 'Italian', 'Indian', 'Japanese', 'Gourmet', 'Fusion'];
@@ -49,5 +51,16 @@ export class Preferences {
     };
 
     console.log(recipeRequest);
-  }
+
+ this.recipeGenerationService
+    .generateRecipe(recipeRequest)
+    .subscribe({
+      next: (response) => {
+        console.log('Response from n8n:', response);
+      },
+      error: (error) => {
+        console.error('Error from n8n:', error);
+      }
+    });
+}
 }

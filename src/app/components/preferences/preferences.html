@@ -136,3 +136,6 @@
     <button (click)="generateRecipe()" class="btn btn--green btn-generate">Generate a recipe</button>
   </div>
 </div>
+@if (isGenerating()) {
+  <app-cooking-loader />
+}

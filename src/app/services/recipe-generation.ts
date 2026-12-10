@@ -1,11 +1,21 @@
-import { Injectable, signal } from '@angular/core';
+import { inject, Injectable, signal } from '@angular/core';
 import { Ingredient } from '../interfaces/ingredient';
-import { single } from 'rxjs';
+import { HttpClient } from '@angular/common/http';
+import { InformationGenerateRecipe } from '../interfaces/information-generate-recipe';
 
 @Injectable({
   providedIn: 'root',
 })
 export class RecipeGenerationService {
+
+  // ==================================================
+  // HTTP CLIENT & WEBHOOK
+  // ==================================================
+
+  private http = inject(HttpClient)
+  private webhookURL = 'https://n8n.tas-development.de/webhook-test/7d5ac13a-6023-4228-aa03-98f81bf37c1a';
+
+
   // ==================================================
   // INGREDIENT DATA
   // ==================================================
@@ -15,9 +25,14 @@ export class RecipeGenerationService {
    * generation process.
    */
   ingredients = signal<Ingredient[]>([]);
-  cooks = signal<number>(2);
+  cooks = signal<1 | 2 | 3>(2);
   portions = signal<number>(1);
   cookingTime = signal<string>('Medium');
   cuisine = signal<string>('German');
-  diet = signal<string>('No Preferences');
+  diet = signal<'Vegetarian' | 'Vegan' | 'Keto' | 'No Preferences' >('No Preferences');
+  isGenerating = signal<boolean>(false);
+
+    generateRecipe(recipeRequest: InformationGenerateRecipe) {
+    return this.http.post(this.webhookURL, recipeRequest);
+  }
 }

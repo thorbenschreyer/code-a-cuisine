@@ -1,0 +1,57 @@
+.cooking-loader {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+
+  background-color: #faf9f6;
+  gap: 16px;
+  padding: 24px;
+}
+
+img {
+  width: 100%;
+  max-width: 450px;
+  border-radius: 24px;
+}
+
+h2 {
+  font-size: 28px;
+  margin: 0;
+}
+
+p {
+  color: #777;
+  margin: 0;
+}
+
+.loading-bar {
+  width: 240px;
+  height: 6px;
+  background-color: #e5e5e5;
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.loading-progress {
+  width: 40%;
+  height: 100%;
+  background-color: #64845c;
+  border-radius: 10px;
+
+  animation: loading 1.8s ease-in-out infinite;
+}
+
+@keyframes loading {
+  from {
+    transform: translateX(-100%);
+  }
+
+  to {
+    transform: translateX(250%);
+  }
+}

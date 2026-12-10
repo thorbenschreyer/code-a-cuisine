@@ -81,7 +81,7 @@ export class GenerateRecipe {
         break;
 
       case 'piece':
-        this.savedUnit = '';
+        this.savedUnit = 'pcs.';
         break;
 
       case 'ml':
