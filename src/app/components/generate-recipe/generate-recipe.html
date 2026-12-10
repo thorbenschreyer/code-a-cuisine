@@ -30,6 +30,7 @@
                   placeholder="1000"
                   class="input-ingredient-style input-ingredient-style--amount"
                   type="text"
+                  inputmode="decimal"
                   [(ngModel)]="amount"
                   (ngModelChange)="checkRequestValidity()"
                 />
@@ -59,7 +60,7 @@
                       @for (unit of unitList; track unit) {
                         <li
                           class="unit-list"
-                          (click)="unitIsShown.set(!unitIsShown); setUnitValue(unit)"
+                          (click)="unitIsShown.set(!unitIsShown()); setUnitValue(unit)"
                         >
                           {{ unit }}
                         </li>
@@ -70,7 +71,8 @@
 
                 <button
                   class="add-btn"
-                  [disabled]="errorMessage() !== null || !ingredient.trim()"
+                  [disabled]="
+                    errorMessage() !== null || !ingredient.trim() || editItemId() !== null"
                   (click)="addIngredient()"
                 >
                   <img class="add-btn--img" src="/assets/images/add-icon.svg" alt="add" />
@@ -97,6 +99,7 @@
                             placeholder="1000"
                             class="input-ingredient-style input-ingredient-style--amount"
                             type="text"
+                            inputmode="decimal"
                             [(ngModel)]="editAmount"
                             (ngModelChange)="checkRequestValidity()"
                           />
@@ -144,7 +147,7 @@
                         <button
                           type="button"
                           class="btn"
-                          [disabled]="errorMessage() !== null || !ingredient.trim()"
+                          [disabled]="errorMessage() !== null"
                           (click)="saveIngredient()"
                         >
                           <img
@@ -182,8 +185,11 @@
         </p>
       }
       <span class="generate-recipe-button-area">
-        <button class="btn btn--green btn-size" [disabled]="ingredients().length < 1"
-        (click)="nextStep()">
+        <button
+          class="btn btn--green btn-size"
+          [disabled]="ingredients().length < 1"
+          (click)="nextStep()"
+        >
           Next Step
         </button>
         @if (ingredients().length < 1) {

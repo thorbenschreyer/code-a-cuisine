@@ -34,7 +34,7 @@ export class GenerateRecipe {
 
   // Current ingredient name and amount.
   ingredient: string = '';
-  amount: number = 100;
+  amount: number | string = 100;
 
   // Displayed unit and its stored representation.
   usedUnit = 'gram';
@@ -53,7 +53,7 @@ export class GenerateRecipe {
   errorMessage = signal<string | null>(null);
 
   // Temporary amount used during editing.
-  editAmount: number = 100;
+  editAmount: number | string = 100;
 
   // Displayed and stored units during editing.
   usedEditUnit = 'gram';
@@ -105,7 +105,7 @@ export class GenerateRecipe {
         break;
 
       case 'piece':
-        this.savedEditUnit = '';
+        this.savedEditUnit = 'pcs.';
         break;
 
       case 'ml':
@@ -123,18 +123,26 @@ export class GenerateRecipe {
    * Generates a unique ID to identify the ingredient
    * during editing and deletion.
    */
-  addIngredient() {
-    this.ingredients.update((items) => [
-      ...items,
-      {
-        id: crypto.randomUUID(),
-        ingredient: this.ingredient,
-        amount: this.amount,
-        unit: this.savedUnit,
-      },
-    ]);
-    this.ingredient = ""
-  }
+addIngredient() {
+  // Prevent adding ingredients while editing.
+  if (this.editItemId() !== null) return;
+
+  this.checkRequestValidity();
+
+  if (this.errorMessage() !== null) return;
+
+  this.ingredients.update((items) => [
+    ...items,
+    {
+      id: crypto.randomUUID(),
+      ingredient: this.ingredient.trim(),
+      amount: this.normalizeAmount(this.amount),
+      unit: this.savedUnit,
+    },
+  ]);
+
+  this.ingredient = '';
+}
 
   /**
    * Activates edit mode for the selected ingredient.
@@ -156,7 +164,7 @@ export class GenerateRecipe {
           this.usedEditUnit = 'gram';
           break;
 
-        case '':
+        case 'pcs.':
           this.usedEditUnit = 'piece';
           break;
 
@@ -167,6 +175,9 @@ export class GenerateRecipe {
 
       // Activate edit mode for the selected ingredient.
       this.editItemId.set(editItem.id);
+
+      // Validate the current edit input.
+      this.checkRequestValidity();
     });
   }
 
@@ -179,20 +190,23 @@ export class GenerateRecipe {
    * the resulting layout change.
    */
   saveIngredient() {
+    this.checkRequestValidity();
+
+    if (this.errorMessage() !== null) return;
+
     document.startViewTransition(() => {
       this.ingredients.update((items) =>
         items.map((ingredient) =>
           ingredient.id === this.editItemId()
             ? {
                 ...ingredient,
-                amount: this.editAmount,
+                amount: this.normalizeAmount(this.editAmount),
                 unit: this.savedEditUnit,
               }
             : ingredient,
         ),
       );
 
-      // Reset the active edit ID to exit edit mode.
       this.editItemId.set(null);
     });
   }
@@ -227,30 +241,40 @@ export class GenerateRecipe {
   // ==================================================
 
   /**
+   * Converts an entered amount into a number.
+   * Supports commas and dots as decimal separators.
+   */
+  private normalizeAmount(amount: number | string): number {
+    return Number(String(amount).replace(',', '.'));
+  }
+
+  /**
    * Validates the ingredient name and amount.
    *
    * @param amount - The entered ingredient amount.
    * @param ingredient - The entered ingredient name.
    * @returns An error message or null if the input is valid.
    */
-  validateRequest(
-    amount: number | string,
-    ingredient: string,
-    editAmount: number | string,
-  ): string | null {
+  validateRequest(amount: number | string, ingredient?: string): string | null {
     const ingredientRegex = /^\p{L}{2,}(?:[ -]\p{L}+)*$/u;
     const amountRegex = /^\d+([.,]\d+)?$/;
 
-    if (!ingredientRegex.test(ingredient.trim())) {
+    // Validate ingredient name if provided.
+    if (ingredient !== undefined && !ingredientRegex.test(ingredient.trim())) {
       return 'Please enter a valid ingredient name.';
     }
 
-    if (!amountRegex.test(String(amount)) || !amountRegex.test(String(editAmount))) {
+    // Validate amount format.
+    if (!amountRegex.test(String(amount))) {
       return 'Please enter a valid amount.';
     }
 
-    if (Number(String(amount).replace(',', '.')) <= 0) {
-      return 'The amount must be greater than zero.';
+    // Convert amount into a number.
+    const normalizedAmount = this.normalizeAmount(amount);
+
+    // Validate the numeric value.
+    if (!Number.isFinite(normalizedAmount) || normalizedAmount <= 0) {
+      return 'The amount must be a valid number greater than zero.';
     }
 
     return null;
@@ -260,12 +284,15 @@ export class GenerateRecipe {
    * Validates the current input and updates the error state.
    */
   checkRequestValidity() {
-    const error = this.validateRequest(this.amount, this.ingredient, this.editAmount);
+    const error =
+      this.editItemId() !== null
+        ? this.validateRequest(this.editAmount)
+        : this.validateRequest(this.amount, this.ingredient);
 
     this.errorMessage.set(error);
   }
 
   nextStep() {
-    this.router.navigate(['/preferences'])
+    this.router.navigate(['/preferences']);
   }
 }
