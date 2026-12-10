@@ -22,6 +22,8 @@ img {
 h2 {
   font-size: 28px;
   margin: 0;
+  color: rgba(16, 49, 11, 1);
+  font-family: 'Quicksand-Bold';
 }
 
 p {
@@ -60,7 +62,8 @@ p {
 
 .error-text {
   max-width: 420px;
-
+  color: rgba(30, 85, 21, 1);
+  font-family: 'Quicksand-SemiBold';
   text-align: center;
   line-height: 1.6;
 }
