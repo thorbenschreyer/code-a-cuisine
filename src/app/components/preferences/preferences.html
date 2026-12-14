@@ -1,4 +1,5 @@
 <div class="preferences-main">
+  <div class="max-width">
   <header class="preferences-header">
     <img routerLink="/" src="/assets/images/logo-green.svg" alt="Main-Logo" />
     <p class="back-to-ingredients" routerLink="/generate">
@@ -147,3 +148,4 @@
 @if (isGenerating() || errorMessage()) {
   <app-cooking-loader />
 }
+</div>

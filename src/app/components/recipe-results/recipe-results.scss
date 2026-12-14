@@ -1,0 +1,150 @@
+.container-recipe-results {
+  width: 100wh;
+  height: 100vh;
+  margin: auto;
+  background-color: rgba(57, 96, 57, 1);
+}
+
+.logo {
+  margin: 32px;
+}
+
+.component-text {
+  color: rgba(250, 240, 230, 1);
+
+  > h1 {
+    font-family: 'Quicksand-SemiBold';
+    font-size: 64px;
+    margin-bottom: 32px;
+  }
+
+  > p {
+    font-size: 24px;
+    font-family: 'Quicksand-Medium';
+  }
+}
+
+.badge-secion {
+  display: flex;
+  gap: 16px;
+  margin-top: 24px;
+}
+
+.recipe-result-header {
+  display: flex;
+  margin: 0px 32px;
+  gap: 100px;
+}
+
+.eat-presentation-img {
+  width: 480px;
+  height: auto;
+  border-radius: 20px;
+}
+
+.badge {
+  background: none;
+  border: none;
+  cursor: pointer;
+  background-color: rgba(250, 240, 230, 1);
+  border-radius: 30px;
+  padding: 6px 12px;
+  color: rgba(30, 85, 21, 1);
+  font-family: 'Quicksand-Medium';
+}
+
+.generated-recipe-section {
+  display: flex;
+  flex-direction: row;
+  justify-content: center;
+  align-items: stretch;
+  margin-top: 64px;
+  gap: 16px;
+  width: 100%;
+
+  .card {
+    flex: 1;
+    min-width: 0;
+    background-color: rgba(219, 224, 219, 1);
+    border-radius: 20px;
+  }
+}
+
+.card-content {
+  margin: 16px;
+  color: rgba(30, 85, 21, 1);
+  > h2 {
+    display: flex;
+    align-items: center;
+    font-size: 24px;
+    font-family: 'Quicksand-SemiBold';
+    margin-bottom: 12px;
+
+    > img {
+      margin-right: 8px;
+      width: 40px;
+      height: 28px;
+    }
+  }
+}
+
+.recipe-header {
+  color: rgba(16, 49, 11, 1);
+  font-size: 32px;
+  font-family: 'Quicksand-SemiBold';
+  margin-bottom: 12px;
+}
+
+.coocking-time {
+  display: flex;
+  align-items: center;
+  color: rgba(57, 96, 57, 1);
+  font-size: 20px;
+  font-family: 'Quicksand-Medium';
+  margin-bottom: 32px;
+
+  > img {
+    margin-right: 8px;
+  }
+}
+
+.button-section {
+  width: 100%;
+  display: flex;
+  justify-content: end;
+}
+
+.generate-new-recipe-btn {
+  display: flex;
+  align-items: center;
+  margin-top: 80px;
+
+  > img {
+    margin-left: 16px;
+  }
+}
+
+.btn-size {
+  width: 100px;
+  height: 60px;
+  font-size: 24px;
+}
+
+.generate-new-recipe-btn {
+  background-color: unset;
+  border: unset;
+  cursor: pointer;
+  padding: 8px 16px;
+  margin-top: 80px;
+  font-family: 'Quicksand-SemiBold';
+  transition: ease-out 300ms;
+  color: rgba(250, 240, 230, 1);
+  font-family: 'Quicksand-Medium';
+  font-size: 20px;
+
+  &:hover {
+    background-color: rgb(96, 122, 86);
+    color: rgba(255, 255, 255, 1);
+    scale: 1.02;
+  }
+}

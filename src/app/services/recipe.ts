@@ -1,18 +1,15 @@
-
 import { Injectable, inject, signal } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { Recipe } from '../interfaces/recipe.interface';
 
 @Injectable({
-  providedIn: 'root'
+  providedIn: 'root',
 })
 export class RecipeService {
-
   private http = inject(HttpClient);
 
-  private supabaseUrl = 'DEINE-SUPABASE-URL';
-  private supabaseKey = 'DEIN-PUBLISHABLE-KEY';
-
+  private supabaseUrl = 'https://evesoqwlsvqcjvfwkkle.supabase.co';
+  private supabaseKey = 'sb_publishable_wKBrcqDJY-st6dSGn6cWlw_407D-XEH';
 
   // SIGNALS
 
@@ -25,54 +22,40 @@ export class RecipeService {
   // Fehlermeldung
   errorMessage = signal<string | null>(null);
 
-
   // FUNCTIONS
 
   loadAllRecipes() {
-
     // Verhindert mehrere gleichzeitige Anfragen
     if (this.isLoading()) return;
 
     this.isLoading.set(true);
     this.errorMessage.set(null);
 
-    this.http.get<Recipe[]>(
-      `${this.supabaseUrl}/rest/v1/recipes`,
-      {
+    this.http
+      .get<Recipe[]>(`${this.supabaseUrl}/rest/v1/recipes`, {
         headers: {
-          apikey: this.supabaseKey
+          apikey: this.supabaseKey,
         },
         params: {
           select: '*',
           is_published: 'eq.true',
-          order: 'created_at.desc'
-        }
-      }
-    ).subscribe({
+          order: 'created_at.desc',
+        },
+      })
+      .subscribe({
+        next: (recipes) => {
+          // Alle Rezepte im Signal speichern
+          this.allRecipes.set(recipes);
+          this.isLoading.set(false);
+        },
 
-      next: (recipes) => {
+        error: (error) => {
+          console.error(error);
 
-        // Alle Rezepte im Signal speichern
-        this.allRecipes.set(recipes);
+          this.errorMessage.set('Could not load recipes.');
 
-        this.isLoading.set(false);
-
-      },
-
-      error: (error) => {
-
-        console.error(error);
-
-        this.errorMessage.set(
-          'Could not load recipes.'
-        );
-
-        this.isLoading.set(false);
-
-      }
-
-    });
-
+          this.isLoading.set(false);
+        },
+      });
   }
-
 }

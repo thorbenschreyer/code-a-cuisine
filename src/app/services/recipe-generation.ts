@@ -1,4 +1,4 @@
-import { inject, Injectable, signal } from '@angular/core';
+import { inject, Injectable, signal } from '@angular/core';0
 import { Ingredient } from '../interfaces/ingredient';
 import { HttpClient } from '@angular/common/http';
 import { InformationGenerateRecipe } from '../interfaces/information-generate-recipe';

@@ -1,4 +1,6 @@
-import { Component } from '@angular/core';
+import { Component, computed, inject } from '@angular/core';
+import { RecipeGenerationService } from '../../services/recipe-generation';
+import { RecipeService } from '../../services/recipe';
 
 @Component({
   selector: 'app-recipe-results',
@@ -6,4 +8,18 @@ import { Component } from '@angular/core';
   templateUrl: './recipe-results.html',
   styleUrl: './recipe-results.scss',
 })
-export class RecipeResults {}
+export class RecipeResults {
+  recipeGenrationService = inject(RecipeGenerationService);
+  recipeService = inject(RecipeService);
+
+
+  allRecipes = this.recipeService.allRecipes;
+  generatedRecipes = computed(() => this.allRecipes().slice(0, 3));
+
+  cookingTime = this.recipeGenrationService.cookingTime
+  diet = this.recipeGenrationService.diet
+
+  ngOnInit(): void {
+    this.recipeService.loadAllRecipes();
+  }
+}
