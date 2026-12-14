@@ -1,6 +1,6 @@
 <div class="container-recipe-results">
   <div class="max-width">
-    <img class="logo" src="/assets/images/logo-creme.svg" alt="Coda-a-Couisine-logo" />
+    <img routerLink="/"  class="logo" src="/assets/images/logo-creme.svg" alt="Coda-a-Couisine-logo" />
     <header class="recipe-result-header">
       <div class="component-text">
         <h1>The recipe results</h1>
@@ -31,14 +31,14 @@
               <img src="/assets/images/clock-green.svg" alt="clock" />Cooking time:
               {{ recipe.total_time }} min
             </p>
-            <button class="btn btn--creme btn-size">View</button>
+            <button (click)="recipeGenrationService.showGeneratedRecipe(recipe.id)" class="btn btn--creme btn-size">View</button>
           </div>
         </article>
       }
     </section>
 
     <div class="button-section">
-        <button class="generate-new-recipe-btn">
+        <button routerLink="/generate" class="generate-new-recipe-btn">
       Generate new recipe <img src="/assets/images/arrow-right-white.svg" alt="arrow-right" />
     </button>
     </div>

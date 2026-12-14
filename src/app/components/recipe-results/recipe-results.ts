@@ -1,10 +1,11 @@
 import { Component, computed, inject } from '@angular/core';
 import { RecipeGenerationService } from '../../services/recipe-generation';
 import { RecipeService } from '../../services/recipe';
+import { RouterLink } from '@angular/router';
 
 @Component({
   selector: 'app-recipe-results',
-  imports: [],
+  imports: [RouterLink],
   templateUrl: './recipe-results.html',
   styleUrl: './recipe-results.scss',
 })
