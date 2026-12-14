@@ -7,7 +7,7 @@ import { CookingLoader } from '../cooking-loader/cooking-loader';
   selector: 'app-preferences',
   imports: [RouterLink, CookingLoader],
   templateUrl: './preferences.html',
-  styleUrls: ['./preferences.scss', './preferences-resp.scss']
+  styleUrls: ['./preferences.scss', './preferences-resp.scss'],
 })
 export class Preferences {
   private recipeGenerationService = inject(RecipeGenerationService);
@@ -20,7 +20,7 @@ export class Preferences {
   isGenerating = this.recipeGenerationService.isGenerating;
   errorMessage = this.recipeGenerationService.errorMessage;
 
-  router = inject(Router)
+  router = inject(Router);
 
   cookingTimeList = ['Quick', 'Medium', 'Complex'];
   cuisineList = ['German', 'Italian', 'Indian', 'Japanese', 'Gourmet', 'Fusion'];
@@ -57,17 +57,10 @@ export class Preferences {
     };
     this.recipeGenerationService.generateRecipe(recipeRequest).subscribe({
       next: (response) => {
-        // Wir speichern die empfangenen Rezepte
-        // in unserem Signal im Service
         this.recipeGenerationService.generatedRecipes.set(response.recipes);
-
-        // Kontrolle der empfangenen Rezepte
-        console.log(this.recipeGenerationService.generatedRecipes());
-
-        // Wir beenden die Ladeanimation
         this.isGenerating.set(false);
 
-        this.router.navigate(['/results'])
+        this.router.navigate(['/results']);
       },
       error: (error) => {
         if (error.status === 429) {

@@ -1,4 +1,5 @@
-import { inject, Injectable, signal } from '@angular/core';0
+import { inject, Injectable, signal } from '@angular/core';
+0;
 import { Ingredient } from '../interfaces/ingredient';
 import { HttpClient } from '@angular/common/http';
 import { InformationGenerateRecipe } from '../interfaces/information-generate-recipe';
@@ -13,7 +14,7 @@ export class RecipeGenerationService {
   // HTTP CLIENT & WEBHOOK
   // ==================================================
 
-  private router = inject(Router)
+  private router = inject(Router);
   private http = inject(HttpClient);
   private webhookURL =
     'https://n8n.tas-development.de/webhook-test/7d5ac13a-6023-4228-aa03-98f81bf37c1a';
@@ -40,10 +41,7 @@ export class RecipeGenerationService {
     return this.http.post<RecipeGenerationResponse>(this.webhookURL, recipeRequest);
   }
 
-  showGeneratedRecipe(id:string) {
-    this.router.navigate(['/recipe-view/' + id])
-    console.log(id);
+  showGeneratedRecipe(id: string) {
+    this.router.navigate(['/recipe-view/' + id]);
   }
-
-
 }
