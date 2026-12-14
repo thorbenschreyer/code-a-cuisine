@@ -7,7 +7,7 @@ import { CookingLoader } from '../cooking-loader/cooking-loader';
   selector: 'app-preferences',
   imports: [RouterLink, CookingLoader],
   templateUrl: './preferences.html',
-  styleUrl: './preferences.scss',
+  styleUrls: ['./preferences.scss', './preferences-resp.scss']
 })
 export class Preferences {
   private recipeGenerationService = inject(RecipeGenerationService);

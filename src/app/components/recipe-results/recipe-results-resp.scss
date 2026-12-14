@@ -1,3 +1,112 @@
-@media (max-width: 1000px) {
-  
+@media (max-width: 970px) {
+  .component-text > h1 {
+    font-size: 40px;
+    margin-bottom: 16px;
   }
+
+  .component-text > p {
+    font-size: 16px;
+  }
+
+  .badge-secion {
+    flex-direction: column;
+  }
+
+  .badge-width {
+    width: fit-content;
+  }
+
+  .eat-presentation-img {
+    width: 390px;
+    height: 248px;
+  }
+}
+
+@media (max-width: 768px) {
+  .component-text > h1 {
+    font-size: 40px;
+    margin-bottom: 16px;
+  }
+
+  .component-text > p {
+    font-size: 16px;
+  }
+
+  .badge-secion {
+    flex-direction: row;
+  }
+
+  .badge-width {
+    width: fit-content;
+  }
+
+  .eat-presentation-img {
+    width: 100%;
+    height: auto;
+    margin-bottom: 16px;
+  }
+
+  .display-no-desktop {
+    display: block;
+  }
+
+  .display-no-mobile {
+    display: none;
+  }
+
+  .card-content > h2 {
+    font-size: 16px;
+  }
+
+  .recipe-header {
+    font-size: 20px;
+  }
+
+  .coocking-time {
+    font-size: 16px;
+  }
+
+  .btn-size {
+    width: 70px;
+    height: 35px;
+    font-size: 16px;
+  }
+
+  .button-section {
+    justify-content: center;
+  }
+}
+
+@media (max-width: 570px) {
+  .generated-recipe-section {
+    flex-direction: column;
+  }
+
+  .generate-new-recipe-btn {
+    margin-top: 32px;
+    margin-bottom: 8px;
+  }
+
+  .card-content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+}
+
+@media (max-width: 400px) {
+  .generated-recipe-section {
+    flex-direction: column;
+    align-items: stretch;
+    margin: 24px 8px 0;
+  }
+
+  .generate-new-recipe-btn {
+    margin-top: 32px;
+    margin-bottom: 8px;
+  }
+
+  .card-content {
+    align-items: start;
+  }
+}

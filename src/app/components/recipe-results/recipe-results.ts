@@ -7,7 +7,7 @@ import { RouterLink } from '@angular/router';
   selector: 'app-recipe-results',
   imports: [RouterLink],
   templateUrl: './recipe-results.html',
-  styleUrl: './recipe-results.scss',
+  styleUrls: ['./recipe-results.scss', './recipe-results-resp.scss']
 })
 export class RecipeResults {
   recipeGenrationService = inject(RecipeGenerationService);

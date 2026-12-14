@@ -4,18 +4,23 @@
     <header class="recipe-result-header">
       <div class="component-text">
         <h1>The recipe results</h1>
+        <img
+        class="eat-presentation-img display-no-desktop"
+        src="/assets/images/eat-presentation.png"
+        alt="Eat-presentation"
+      />
         <p>
           We took what you have and let our AI do the thinking. Here are 3 easy recipes you can make
           right now!
         </p>
         <div class="badge-secion">
-          <div class="badge">{{ diet() }}</div>
-          <div class="badge">{{ cookingTime() }}</div>
+          <div class="badge badge-width">{{ diet() }}</div>
+          <div class="badge badge-width">{{ cookingTime() }}</div>
         </div>
       </div>
 
       <img
-        class="eat-presentation-img"
+        class="eat-presentation-img display-no-mobile"
         src="/assets/images/eat-presentation.png"
         alt="Eat-presentation"
       />

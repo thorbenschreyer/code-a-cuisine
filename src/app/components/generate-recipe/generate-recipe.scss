@@ -89,10 +89,18 @@
 .ingredients-container-ingredients {
   flex: 1;
   min-width: 0;
+
+  >p {
+    margin-bottom: 8px;
+  }
 }
 
 .ingredients-container-serving-size {
   flex: 0 0 auto;
+
+  >p {
+    margin-bottom: 8px;
+  }
 }
 
 .generate-recipe-button-area {

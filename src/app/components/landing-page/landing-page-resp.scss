@@ -13,6 +13,14 @@
   .go-to-cookbook-link {
     margin-left: -26px;
   }
+
+  .landingpage-h1 {
+    font-size: 80px;
+  }
+
+  .landingpage-h2[_ngcontent-ng-c3805406071] {
+    font-size: 32px;
+  }
 }
 
 @media (max-width: 980px) {
@@ -40,6 +48,12 @@
 
   .landingpage-h1 {
     font-size: 72px;
+  }
+}
+
+@media (max-width: 760px) {
+  header {
+    width: 75%;
   }
 }
 
@@ -76,10 +90,31 @@
 }
 
 @media (max-width: 590px) {
-.main-logo-start-page{
+  .main-logo-start-page {
     position: absolute;
     top: 8px;
     width: 95px;
     height: auto;
+  }
+}
+
+@media (max-width: 400px) {
+  .main-logo-start-page {
+    position: absolute;
+    top: 8px;
+    width: 95px;
+    height: auto;
+  }
+
+  .landingpage-content {
+    margin-left: unset;
+  }
+
+  .landingpage-image {
+    right: -50px;
+  }
+
+  .main-logo-start-page{
+    left: 0px;
 }
 }

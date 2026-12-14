@@ -1,0 +1,48 @@
+@media (max-width: 740px) {
+  .portion-and-person-section {
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .advanced-preferences {
+    width: unset;
+    margin-left: 8px;
+    margin-right: 8px;
+  }
+}
+
+@media (max-width: 400px) {
+  .portion-and-person-section {
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .advanced-preferences {
+    width: unset;
+    margin-left: 8px;
+    margin-right: 8px;
+  }
+
+  .edit-preferences > h1 {
+    margin-left: 8px;
+    margin-right: 8px;
+    margin-bottom: 16px;
+  }
+
+  .portion-and-person-text {
+    font-size: 16px;
+  }
+
+  .preferences-header {
+    margin-left: 8px;
+    margin-top: 8px;
+}
+
+.portion-and-person-style {
+    margin: 0px 8px;
+}
+
+.edit-preferences {
+    margin: 16px 0px;
+}
+}
