@@ -1,9 +1,15 @@
 /* ##########################################
                 General
 ########################################## */
-*{
+
+* {
   margin: 0px;
   padding: 0px;
+}
+
+:root {
+  --footer-height: 60px;
+  --page-height: calc(100dvh - var(--footer-height));
 }
 
 .max-width {
@@ -38,7 +44,7 @@ input {
 }
 
 .main-page-green {
-  height: 100vh;
+  min-height: var(--page-height);
   width: 100vw;
   display: flex;
   justify-content: center;
@@ -47,7 +53,7 @@ input {
 }
 
 .main-page-white {
-  height: 100vh;
+  min-height: var(--page-height);
   width: 100vw;
   color: rgba(16, 49, 11, 1);
   background-color: rgba(255, 255, 255, 1);
