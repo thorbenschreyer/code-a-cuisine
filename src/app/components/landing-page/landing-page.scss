@@ -1,3 +1,4 @@
+
 :host {
     display: flex;
     flex-direction: column;
@@ -5,69 +6,79 @@
 }
 
 .landingpage-content-container {
-  max-width: 1440px;
-  width: 100%;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  position: relative;
-  margin: 0px 32px;
+    max-width: 1440px;
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    position: relative;
+    margin: 0px 32px;
 }
 
 .landingpage-image {
-  height: 100vh;
-  width: auto;
+    position: absolute;
+    top: 0;
+    right: 0;
+    height: 100%;
+    width: auto;
+    pointer-events: none;
 }
 
 .landingpage-content {
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  height: 50%;
-  margin-left: 32px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    align-self: stretch;
+    margin-top: auto;
+    margin-bottom: auto;
+    min-height: 50%;
+    margin-left: 32px;
+    position: relative;
+    z-index: 1;
 }
 
 .landingpage-h1 {
-  font-family: 'Ubuntu-Bold';
-  font-size: 104px;
-  margin-bottom: 32px;
+    font-family: 'Ubuntu-Bold';
+    font-size: 104px;
+    margin-bottom: 32px;
 }
 
 .landingpage-h2 {
-  font-family: 'Quicksand-SemiBold';
-  font-size: 48px;
+    font-family: 'Quicksand-SemiBold';
+    font-size: 48px;
 }
 
 .cook-book-text {
-  display: flex;
-  align-items: center;
-  gap: 16px;
-  font-family: 'Ubuntu-Medium';
-  color: rgba(250, 240, 230, 1);
-  font-size: 32px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    font-family: 'Ubuntu-Medium';
+    color: rgba(250, 240, 230, 1);
+    font-size: 32px;
 }
 
 .go-to-cookbook-link {
-  font-family: 'Quicksand-Medium';
-  font-size: 20px;
-padding: 16px 26px;
-  transition: ease-in-out 300ms;
+    font-family: 'Quicksand-Medium';
+    font-size: 20px;
+    padding: 16px 26px;
+    transition: ease-in-out 300ms;
 
-  &:hover {
-    background-color:rgb(96, 122, 86);
-  }
+    &:hover {
+        background-color: rgb(96, 122, 86);
+    }
 }
 
 .go-to-cookbook-img {
-  width: 24px;
-  height: auto;
-  margin-left: 8px;
+    width: 24px;
+    height: auto;
+    margin-left: 8px;
 }
 
-.main-logo-start-page{
+.main-logo-start-page {
     position: absolute;
     top: 32px;
     width: 142px;
     height: 48px;
     left: 32px;
+    z-index: 2;
 }

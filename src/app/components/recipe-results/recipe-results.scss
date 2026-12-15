@@ -1,12 +1,24 @@
 .container-recipe-results {
-  width: 100wh;
-  min-height: 100vh;
-  margin: auto;
+  width: 100%;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
   background-color: rgba(57, 96, 57, 1);
+}
+
+.max-width {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  margin: 0 auto;
 }
 
 .logo {
   margin: 32px;
+  width: 142px;
+  height: auto;
+  align-self: flex-start;
+  cursor: pointer;
 }
 
 .component-text {
@@ -38,7 +50,7 @@
 
 .eat-presentation-img {
   width: 480px;
-  height: 300px;
+  height: 275px;
   border-radius: 20px;
 }
 
@@ -58,7 +70,7 @@
   flex-direction: row;
   justify-content: center;
   align-items: stretch;
-  margin: 64px 32px 0;
+  margin: 32px 32px 0;
   gap: 16px;
 
   .card {
@@ -66,6 +78,10 @@
     min-width: 0;
     background-color: rgba(219, 224, 219, 1);
     border-radius: 20px;
+
+    &:hover {
+      background-color: rgba(215, 223, 215, 0.9);
+    }
   }
 }
 
@@ -108,20 +124,12 @@
 }
 
 .button-section {
+  margin-top: auto;
   margin-right: 32px;
+  padding-top: 32px;
+  padding-bottom: 16px;
   display: flex;
   justify-content: end;
-}
-
-.generate-new-recipe-btn {
-  display: flex;
-  align-items: center;
-  margin-top: 80px;
-  margin-bottom: 8px;
-
-  > img {
-    margin-left: 16px;
-  }
 }
 
 .btn-size {
@@ -131,16 +139,20 @@
 }
 
 .generate-new-recipe-btn {
+  display: flex;
+  align-items: center;
   background-color: unset;
   border: unset;
   cursor: pointer;
   padding: 8px 16px;
-  margin-top: 80px;
-  font-family: 'Quicksand-SemiBold';
-  transition: ease-out 300ms;
-  color: rgba(250, 240, 230, 1);
   font-family: 'Quicksand-Medium';
   font-size: 20px;
+  color: rgba(250, 240, 230, 1);
+  transition: ease-out 300ms;
+
+  > img {
+    margin-left: 16px;
+  }
 
   &:hover {
     background-color: rgb(96, 122, 86);

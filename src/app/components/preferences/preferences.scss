@@ -1,6 +1,15 @@
 .preferences-main {
-  width: 100vw;
-  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  width: 100%;
+}
+
+.max-width {
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
 }
 
 .preferences-header {
@@ -26,14 +35,15 @@
 
 .edit-preferences {
   margin: 0 auto;
-  margin-top: 64px;
+  margin-top: clamp(16px, 4vh, 64px);
   max-width: 720px;
+  width: 100%;
 
   > h1 {
     color: rgba(16, 49, 11, 1);
     font-family: 'Quicksand-SemiBold';
     text-align: center;
-    margin-bottom: 32px;
+    margin-bottom: 24px;
   }
 }
 
@@ -99,20 +109,25 @@
 .button-section {
   display: flex;
   justify-content: center;
-  margin-top: 32px;
+  margin-top: 24px;
+  margin-bottom: 24px;
   width: 100%;
 }
 
 .advanced-preferences-section {
-    margin-bottom: 32px;
+  margin-bottom: 24px;
+
+  &:last-child {
+    margin-bottom: 0;
+  }
 }
 
 .advanced-preferences-container {
-    margin: 24px;
+  margin: 24px;
 }
 
 .advances-preferences-head {
-    margin: 0px;
+  margin: 0px;
   display: flex;
   align-items: center;
   color: rgba(16, 49, 11, 1);

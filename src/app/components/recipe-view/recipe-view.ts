@@ -1,11 +1,11 @@
 import { Component, computed, inject } from '@angular/core';
 import { RecipeService } from '../../services/recipe';
 import { RecipeGenerationService } from '../../services/recipe-generation';
-import { ActivatedRoute } from '@angular/router';
+import { ActivatedRoute, RouterLink } from '@angular/router';
 
 @Component({
   selector: 'app-recipe-view',
-  imports: [],
+  imports: [RouterLink],
   templateUrl: './recipe-view.html',
   styleUrls: ['./recipe-view.scss', './recipe-view-resp.scss',]
 })
@@ -14,6 +14,12 @@ export class RecipeView {
   recipeGenerationService = inject(RecipeGenerationService);
   route = inject(ActivatedRoute)
 
+  ngOnInit () {
+    this.recipeService.loadAllRecipes()
+  }
+
   currentRecipeID = this.route.snapshot.paramMap.get('recipeName')
-  loadedRecipe = computed(() => this.recipeService.allRecipes().find( recipe => recipe.id === this.currentRecipeID))
+  //loadedRecipe = computed(() => this.recipeService.allRecipes().find( recipe => recipe.id === this.currentRecipeID))
+
+  loadedRecipe = computed(() => this.recipeService.allRecipes()[0]) 
 }

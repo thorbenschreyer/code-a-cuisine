@@ -4,7 +4,6 @@ import { LandingPage } from './components/landing-page/landing-page';
 import { Preferences } from './components/preferences/preferences';
 import { RecipeView } from './components/recipe-view/recipe-view';
 import { Recipes } from './components/recipes/recipes';
-import { Errorpage } from './components/errorpage/errorpage';
 import { GenerateRecipe } from './components/generate-recipe/generate-recipe';
 import { RecipeResults } from './components/recipe-results/recipe-results';
 import { Impressum } from './components/impressum/impressum';
@@ -20,6 +19,4 @@ export const routes: Routes = [
     {path: 'results', component:RecipeResults},
     {path: 'impressum', component:Impressum},
     {path: 'privacy', component:Privacy},
-    
-    {path: '**', component:Errorpage}
 ];

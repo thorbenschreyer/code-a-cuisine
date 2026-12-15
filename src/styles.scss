@@ -1,15 +1,31 @@
+
 /* ##########################################
                 General
 ########################################## */
 
-* {
-  margin: 0px;
-  padding: 0px;
+*,
+*::before,
+*::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
 }
 
-:root {
-  --footer-height: 60px;
-  --page-height: calc(100dvh - var(--footer-height));
+router-outlet {
+  display: none;
+}
+
+.logo-pointer {
+  cursor: pointer;
+  width: 142px;
+  height: 48px;
+}
+
+.page-content > router-outlet + * {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-width: 0;
 }
 
 .max-width {
@@ -21,9 +37,9 @@
 body,
 h1,
 h2 {
-  font-family: 'Qicksand-Regular';
-  margin: 0px;
-  padding: 0px;
+  font-family: 'Quicksand-Regular';
+  margin: 0;
+  padding: 0;
 }
 
 a {
@@ -43,9 +59,14 @@ input {
   }
 }
 
+.main-page-green,
+.main-page-white {
+  flex: 1;
+  width: 100%;
+  min-width: 0;
+}
+
 .main-page-green {
-  min-height: var(--page-height);
-  width: 100vw;
   display: flex;
   justify-content: center;
   color: rgba(250, 240, 230, 1);
@@ -53,8 +74,6 @@ input {
 }
 
 .main-page-white {
-  min-height: var(--page-height);
-  width: 100vw;
   color: rgba(16, 49, 11, 1);
   background-color: rgba(255, 255, 255, 1);
 }
@@ -63,6 +82,7 @@ input {
   animation-duration: 1000ms;
   animation-timing-function: ease-in-out;
 }
+
 
 /* ##########################################
                 FONTS
