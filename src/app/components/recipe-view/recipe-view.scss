@@ -151,3 +151,76 @@
     font-family: 'Quicksand-Medium';
   }
 }
+
+td {
+  color: rgba(16, 49, 11, 1);
+  font-size: 24px;
+  font-family: 'Quicksand-Medium';
+
+  &:first-child {
+    width: 100px;
+    &::before {
+      content: '';
+      display: inline-block;
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background-color: rgba(57, 96, 57, 1);
+      margin-right: 12px;
+      vertical-align: middle;
+      transform: translateY(-2px);
+    }
+  }
+}
+
+.ingredients-information-section {
+  display: flex;
+  flex-direction: column;
+  max-width: 100%;
+  margin: 32px;
+}
+
+.own-extra-ingredients-list {
+  max-width: 730px;
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-self: center;
+}
+
+.header-img-section {
+  position: relative;
+}
+
+.header-img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.header-img-text {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  color: rgba(30, 85, 21, 1);
+  font-size: 32px;
+  font-family: 'Quicksand-SemiBold';
+
+  &--direction-position {
+    top: 59%;
+  }
+}
+
+.ingrdients-header {
+  color: rgba(0, 128, 0, 1);
+  font-size: 20px;
+  font-family: 'Quicksand-SemiBold';
+  margin-bottom: 24px;
+}
+
+.direction-section {
+  display: flex;
+  max-width: 100%;
+  margin: 32px;
+}

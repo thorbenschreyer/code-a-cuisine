@@ -54,7 +54,9 @@
           <div class="nutritional-information-section">
             <div class="nutritional">
               <p class="nutritional-header--single">Energie</p>
-              <p class="nutritional-value">{{ loadedRecipe().nutrition_per_portion.calories }} kcal</p>
+              <p class="nutritional-value">
+                {{ loadedRecipe().nutrition_per_portion.calories }} kcal
+              </p>
             </div>
 
             <div class="nutritional">
@@ -76,10 +78,54 @@
       </section>
 
       <!-- ##### Ingredients ##### -->
-      <section></section>
+      <section class="ingredients-information-section">
+        <div class="header-img-section">
+          <img
+            class="header-img"
+            src="/assets/images/ingrdeients-hero.svg"
+            alt="ingredients-hero-img"
+          />
+          <span class="header-img-text">Ingredients</span>
+        </div>
+
+        <div class="own-extra-ingredients-list">
+          <div class="ingredients-list">
+            <h2 class="ingrdients-header">Your ingredients</h2>
+            <ul>
+              @for (ingredient of loadedRecipe().ingredients; track $index) {
+                <tr>
+                  <td>{{ ingredient.amount }}{{ ingredient.unit }}</td>
+                  <td>{{ ingredient.ingredient }}</td>
+                </tr>
+              }
+            </ul>
+          </div>
+
+          <div class="ingredients-list">
+            <h2 class="ingrdients-header">Extra ingredients</h2>
+            <ul>
+              @for (extraIngrdeient of loadedRecipe().extra_ingredients; track $index) {
+                <tr>
+                  <td>{{ extraIngrdeient.amount }}{{ extraIngrdeient.unit }}</td>
+                  <td>{{ extraIngrdeient.ingredient }}</td>
+                </tr>
+              }
+            </ul>
+          </div>
+        </div>
+      </section>
 
       <!-- ##### Directions ##### -->
-      <section></section>
+      <section class="direction-section">
+        <div class="header-img-section">
+          <img
+            class="header-img"
+            src="/assets/images/directions-hero.svg"
+            alt="ingredients-hero-img"
+          />
+          <span class="header-img-text header-img-text--direction-position">Directions</span>
+        </div>
+      </section>
     </section>
 
     <!-- ##### Inspiration ##### -->
