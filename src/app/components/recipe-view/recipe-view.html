@@ -5,72 +5,88 @@
   </p>
 
   <section class="choosen-recipe">
-
-  
-  <section class="recipe-content">
-    <!-- ##### Recipe Information ##### -->
-    <section class="recipe-information">
+    <section class="recipe-content">
+      <!-- ##### Recipe Information ##### -->
+      <section class="recipe-information">
         <div class="recipe-information-content">
-            <p><img src="/assets/images/clock-green.svg" alt="clock time to cooking"> Coocking time: {{loadedRecipe().total_time}} min</p>
-            <h1>{{loadedRecipe().title}}</h1>
-            <p>Coocking person: {{loadedRecipe().cooks}}
-                @if (loadedRecipe().cooks === 1) {
-                    <span class="badge-cook badge-cook--green"> <img src="/assets/images/chef1.svg" alt="cook1"> Chef 1 </span>
-                } @else if (loadedRecipe().cooks === 2) {
-                    <span class="badge-cook badge-cook--green"> <img src="/assets/images/chef1.svg" alt="cook1"> Chef 1 </span>
-                    <span class="badge-cook badge-cook--orange"> <img src="/assets/images/chef2.svg" alt="cook1"> Chef 2 </span>
-                } @else if (loadedRecipe().cooks === 3) {
-                    <span class="badge-cook badge-cook--green"> <img src="/assets/images/chef1.svg" alt="cook1"> Chef 1 </span>
-                    <span class="badge-cook badge-cook--orange"> <img src="/assets/images/chef2.svg" alt="cook2"> Chef 2 </span>
-                    <span class="badge-cook badge-cook--yellow"> <img src="/assets/images/chef3.svg" alt="cook3"> Chef 3 </span>
-                }
-             </p>
+          <p class="coocking-time">
+            <img src="/assets/images/clock-green.svg" alt="clock time to cooking" /> Coocking time:
+            {{ loadedRecipe().total_time }} min
+          </p>
+          <h1 class="recipe-header">{{ loadedRecipe().title }}</h1>
+          <p class="coocking-person">
+            Coocking person: {{ loadedRecipe().cooks }}
+            @if (loadedRecipe().cooks === 1) {
+              <span class="badge-cook badge-cook--green">
+                <img src="/assets/images/chef1.svg" alt="cook1" /> Chef 1
+              </span>
+            } @else if (loadedRecipe().cooks === 2) {
+              <span class="badge-cook badge-cook--green">
+                <img src="/assets/images/chef1.svg" alt="cook1" /> Chef 1
+              </span>
+              <span class="badge-cook badge-cook--orange">
+                <img src="/assets/images/chef2.svg" alt="cook1" /> Chef 2
+              </span>
+            } @else if (loadedRecipe().cooks === 3) {
+              <span class="badge-cook badge-cook--green">
+                <img src="/assets/images/chef1.svg" alt="cook1" /> Chef 1
+              </span>
+              <span class="badge-cook badge-cook--orange">
+                <img src="/assets/images/chef2.svg" alt="cook2" /> Chef 2
+              </span>
+              <span class="badge-cook badge-cook--yellow">
+                <img src="/assets/images/chef3.svg" alt="cook3" /> Chef 3
+              </span>
+            }
+          </p>
         </div>
 
         <div class="recipe-information-content">
-            <div class="badge-informatiov-section">
-                <span class="badge-information">{{loadedRecipe().diet}}</span>
-                <span class="badge-information">{{loadedRecipe().cooking_time}}</span>
-                <span class="badge-information"><img src="/assets/images/heart-green.svg" alt="heart-likes"> {{loadedRecipe().likes}}</span>
+          <div class="badge-information-section">
+            <span class="badge-information">{{ loadedRecipe().diet }}</span>
+            <span class="badge-information">{{ loadedRecipe().cooking_time }}</span>
+            <span class="badge-information"
+              ><img src="/heart-dark-green.svg" alt="heart-likes" />
+              {{ loadedRecipe().likes }}</span
+            >
+          </div>
+          <p class="nutritional-header">Nutritional information</p>
+          <div class="nutritional-information-section">
+            <div class="nutritional">
+              <p class="nutritional-header--single">Energie</p>
+              <p class="nutritional-value">{{ loadedRecipe().nutrition_per_portion.calories }} kcal</p>
             </div>
-            <p>Nutritional information</p>
-            <div class="nutritional-information-section">
-                <div>
-                    <p>Energie</p>
-                    <p>{{loadedRecipe().nutrition_per_portion.calories}}</p>
-                </div>
 
-                <div>
-                    <p>Protein</p>
-                    <p>{{loadedRecipe().nutrition_per_portion.protein}}</p>
-                </div>
-
-                <div>
-                    <p>Fat</p>
-                    <p>{{loadedRecipe().nutrition_per_portion.fat}}</p>
-                </div>
-
-                <div>
-                    <p>Carbs</p>
-                    <p>{{loadedRecipe().nutrition_per_portion.carbs}}</p>
-                </div>
+            <div class="nutritional">
+              <p class="nutritional-header--single">Protein</p>
+              <p class="nutritional-value">{{ loadedRecipe().nutrition_per_portion.protein }}g</p>
             </div>
+
+            <div class="nutritional">
+              <p class="nutritional-header--single">Fat</p>
+              <p class="nutritional-value">{{ loadedRecipe().nutrition_per_portion.fat }}g</p>
+            </div>
+
+            <div class="nutritional">
+              <p class="nutritional-header--single">Carbs</p>
+              <p class="nutritional-value">{{ loadedRecipe().nutrition_per_portion.carbs }}g</p>
+            </div>
+          </div>
         </div>
+      </section>
+
+      <!-- ##### Ingredients ##### -->
+      <section></section>
+
+      <!-- ##### Directions ##### -->
+      <section></section>
     </section>
 
-    <!-- ##### Ingredients ##### -->
+    <!-- ##### Inspiration ##### -->
     <section></section>
 
-    <!-- ##### Directions ##### -->
-    <section></section>
-  </section>
-
-  <!-- ##### Inspiration ##### -->
-  <section></section>
-
-  <p routerLink="/generate" class="arrow-button arrow-button--position-right">
-    Generate new recipe <img src="/assets/images/arro-right-green.svg" alt="arrow-right" />
-  </p>
-
+    <p routerLink="/generate" class="arrow-button arrow-button--position-right">
+      Generate new recipe <img src="/assets/images/arro-right-green.svg" alt="arrow-right" />
+    </p>
   </section>
 </main>
