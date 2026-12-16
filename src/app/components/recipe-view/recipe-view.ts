@@ -21,15 +21,28 @@ export class RecipeView {
   }
 
   currentRecipeID = this.route.snapshot.paramMap.get('recipeName');
-  loadedRecipe = computed(() => this.recipeService.allRecipes().find( recipe => recipe.id === this.currentRecipeID))
-
+  loadedRecipe = computed(() =>
+    this.recipeService.allRecipes().find((recipe) => recipe.id === this.currentRecipeID),
+  );
 
   isLiked = signal<boolean>(false);
 
   likeRecipe() {
-    if (this.isLiked()) return;
+    const recipe = this.loadedRecipe();
+
+    if (!recipe || this.isLiked()) return;
 
     this.isLiked.set(true);
-    this.recipeService.likeRecipe();
+
+    this.recipeService.likeRecipe(recipe.id).subscribe({
+      next: (likes) => {
+        this.recipeService.updateRecipeLikes(recipe.id, likes);
+        console.log('Neue Anzahl Likes:', likes);
+      },
+      error: (error) => {
+        console.error('Like konnte nicht gespeichert werden:', error);
+        this.isLiked.set(false);
+      },
+    });
   }
 }

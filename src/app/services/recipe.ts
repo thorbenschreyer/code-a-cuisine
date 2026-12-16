@@ -24,9 +24,18 @@ export class RecipeService {
 
   // FUNCTIONS
 
-  likeRecipe () {
-    console.log("Rezept + 1 Herz");
-    //TODO Recipe mit der ID XY Like + 1
+  likeRecipe(recipeId: string) {
+    return this.http.post<number>(
+      `${this.supabaseUrl}/rest/v1/rpc/increment_recipe_likes`,
+      {
+        p_recipe_id: recipeId,
+      },
+      {
+        headers: {
+          apikey: this.supabaseKey,
+        },
+      },
+    );
   }
 
   loadAllRecipes() {
@@ -61,5 +70,11 @@ export class RecipeService {
           this.isLoading.set(false);
         },
       });
+  }
+
+  updateRecipeLikes(recipeId: string, likes: number) {
+    this.allRecipes.update((items) =>
+      items.map((recipe) => (recipe.id === recipeId ? { ...recipe, likes: likes } : recipe)),
+    );
   }
 }
