@@ -2,6 +2,7 @@ import { Component, computed, inject, signal } from '@angular/core';
 import { RecipeService } from '../../services/recipe';
 import { RecipeGenerationService } from '../../services/recipe-generation';
 import { ActivatedRoute, RouterLink } from '@angular/router';
+import { toSignal } from '@angular/core/rxjs-interop';
 
 @Component({
   selector: 'app-recipe-view',
@@ -13,15 +14,15 @@ export class RecipeView {
   recipeService = inject(RecipeService);
   recipeGenerationService = inject(RecipeGenerationService);
   route = inject(ActivatedRoute);
+  routeParams = toSignal(this.route.paramMap);
 
   ngOnInit() {
     this.recipeService.loadAllRecipes();
   }
 
   currentRecipeID = this.route.snapshot.paramMap.get('recipeName');
-  //loadedRecipe = computed(() => this.recipeService.allRecipes().find( recipe => recipe.id === this.currentRecipeID))
+  loadedRecipe = computed(() => this.recipeService.allRecipes().find( recipe => recipe.id === this.currentRecipeID))
 
-  loadedRecipe = computed(() => this.recipeService.allRecipes()[0]);
 
   isLiked = signal<boolean>(false);
 

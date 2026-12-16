@@ -13,23 +13,23 @@
         <div class="recipe-information-content">
           <p class="coocking-time">
             <img src="/assets/images/clock-green.svg" alt="clock time to cooking" /> Coocking time:
-            {{ loadedRecipe().total_time }} min
+            {{ loadedRecipe()?.total_time }} min
           </p>
-          <h1 class="recipe-header">{{ loadedRecipe().title }}</h1>
+          <h1 class="recipe-header">{{ loadedRecipe()?.title }}</h1>
           <p class="coocking-person">
-            Coocking person: {{ loadedRecipe().cooks }}
-            @if (loadedRecipe().cooks === 1) {
+            Coocking person: {{ loadedRecipe()?.cooks }}
+            @if (loadedRecipe()?.cooks === 1) {
               <span class="badge-cook badge-cook--green">
                 <img src="/assets/images/chef1.svg" alt="cook1" /> Chef 1
               </span>
-            } @else if (loadedRecipe().cooks === 2) {
+            } @else if (loadedRecipe()?.cooks === 2) {
               <span class="badge-cook badge-cook--green">
                 <img src="/assets/images/chef1.svg" alt="cook1" /> Chef 1
               </span>
               <span class="badge-cook badge-cook--orange">
                 <img src="/assets/images/chef2.svg" alt="cook1" /> Chef 2
               </span>
-            } @else if (loadedRecipe().cooks === 3) {
+            } @else if (loadedRecipe()?.cooks === 3) {
               <span class="badge-cook badge-cook--green">
                 <img src="/assets/images/chef1.svg" alt="cook1" /> Chef 1
               </span>
@@ -45,11 +45,11 @@
 
         <div class="recipe-information-content">
           <div class="badge-information-section">
-            <span class="badge-information">{{ loadedRecipe().diet }}</span>
-            <span class="badge-information">{{ loadedRecipe().cooking_time }}</span>
+            <span class="badge-information">{{ loadedRecipe()?.diet }}</span>
+            <span class="badge-information">{{ loadedRecipe()?.cooking_time }}</span>
             <span class="badge-information"
-              ><img src="/heart-dark-green.svg" alt="heart-likes" />
-              {{ loadedRecipe().likes }}</span
+              ><img src="/heart-dark-green.svg" alt="heart-lik?.likes" />
+              {{ loadedRecipe()?.likes }}</span
             >
           </div>
           <p class="nutritional-header">Nutritional information</p>
@@ -57,23 +57,23 @@
             <div class="nutritional">
               <p class="nutritional-header--single">Energie</p>
               <p class="nutritional-value">
-                {{ loadedRecipe().nutrition_per_portion.calories }} kcal
+                {{ loadedRecipe()?.nutrition_per_portion?.calories }} kcal
               </p>
             </div>
 
             <div class="nutritional">
               <p class="nutritional-header--single">Protein</p>
-              <p class="nutritional-value">{{ loadedRecipe().nutrition_per_portion.protein }}g</p>
+              <p class="nutritional-value">{{ loadedRecipe()?.nutrition_per_portion?.protein }}g</p>
             </div>
 
             <div class="nutritional">
               <p class="nutritional-header--single">Fat</p>
-              <p class="nutritional-value">{{ loadedRecipe().nutrition_per_portion.fat }}g</p>
+              <p class="nutritional-value">{{ loadedRecipe()?.nutrition_per_portion?.fat }}g</p>
             </div>
 
             <div class="nutritional">
               <p class="nutritional-header--single">Carbs</p>
-              <p class="nutritional-value">{{ loadedRecipe().nutrition_per_portion.carbs }}g</p>
+              <p class="nutritional-value">{{ loadedRecipe()?.nutrition_per_portion?.carbs }}g</p>
             </div>
           </div>
         </div>
@@ -94,7 +94,7 @@
           <div class="ingredients-list">
             <h2 class="ingrdients-header">Your ingredients</h2>
             <ul>
-              @for (ingredient of loadedRecipe().ingredients; track $index) {
+              @for (ingredient of loadedRecipe()?.ingredients; track $index) {
                 <tr>
                   <td>{{ ingredient.amount }}{{ ingredient.unit }}</td>
                   <td>{{ ingredient.ingredient }}</td>
@@ -106,7 +106,7 @@
           <div class="ingredients-list">
             <h2 class="ingrdients-header">Extra ingredients</h2>
             <ul>
-              @for (extraIngrdeient of loadedRecipe().extra_ingredients; track $index) {
+              @for (extraIngrdeient of loadedRecipe()?.extra_ingredients; track $index) {
                 <tr>
                   <td>{{ extraIngrdeient.amount }}{{ extraIngrdeient.unit }}</td>
                   <td>{{ extraIngrdeient.ingredient }}</td>
@@ -131,20 +131,20 @@
         <div class="recipe-direction-content">
             <div class="recipe-directions">
             
-            @for (direction of loadedRecipe().directions; track $index; let index = $index) {
+            @for (direction of loadedRecipe()?.directions; track $index; let index = $index) {
                 <div class="recipe-step">
                     <div class="recipe-step-header">
                         <h2 class="recipe-step-header-h2"><span class="number-badge">{{index + 1}}.</span>{{direction.title}}</h2>
 
-                        @if (loadedRecipe().directions[index].cook === 1) {
+                        @if (direction.cook === 1) {
                         <span class="badge-cook badge-cook--green">
                             <img src="/assets/images/chef1.svg" alt="cook1" /> Chef 1
                         </span>
-                        } @else if (loadedRecipe().directions[index].cook === 2) {
+                        } @else if (direction.cook === 2) {
                         <span class="badge-cook badge-cook--orange">
                             <img src="/assets/images/chef2.svg" alt="cook1" /> Chef 2
                         </span>
-                        } @else if (loadedRecipe().directions[index].cook === 3) {
+                        } @else if (direction.cook === 3) {
                         <span class="badge-cook badge-cook--yellow">
                             <img src="/assets/images/chef3.svg" alt="cook3" /> Chef 3
                         </span>
