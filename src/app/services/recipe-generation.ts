@@ -44,4 +44,6 @@ export class RecipeGenerationService {
   showGeneratedRecipe(id: string) {
     this.router.navigate(['/recipe-view/' + id]);
   }
+
+
 }

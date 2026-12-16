@@ -1,5 +1,6 @@
-import { Component } from '@angular/core';
-import { RouterLink } from '@angular/router';
+import { Component, inject } from '@angular/core';
+import { Router, RouterLink } from '@angular/router';
+import { RecipeGenerationService } from '../../services/recipe-generation';
 
 @Component({
   selector: 'app-cookbook',
@@ -7,4 +8,12 @@ import { RouterLink } from '@angular/router';
   templateUrl: './cookbook.html',
   styleUrls: ['./cookbook.scss', './cookbook-resp.scss']
 })
-export class Cookbook {}
+export class Cookbook {
+  recipeGenerationService = inject(RecipeGenerationService)
+  router = inject(Router)
+  
+showClickedCuisine(cuisine: string) {
+  this.router.navigate(['/recipes', cuisine]);
+}
+
+}
