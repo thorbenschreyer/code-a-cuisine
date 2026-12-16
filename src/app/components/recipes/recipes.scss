@@ -1,0 +1,38 @@
+.recipe-list-content {
+  margin: 32px;
+  align-self: center;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+header {
+  margin-left: 32px;
+
+  > p {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 8px;
+  }
+}
+
+.button-area {
+  display: flex;
+  justify-content: end;
+  max-width: 100%;
+  margin: 0px 32px;
+}
+
+.generate-button {
+  width: 260px;
+  height: 60px;
+  font-size: 24px;
+}
+
+.cuisine-section {
+    background-color: aqua;
+    max-width: 100%;
+    height: 100px;
+    margin: 16px 64px;
+}
