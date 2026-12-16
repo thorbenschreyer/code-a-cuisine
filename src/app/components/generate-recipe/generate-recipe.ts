@@ -12,6 +12,11 @@ import { RecipeGenerationService } from '../../services/recipe-generation';
   styleUrls: ['./generate-recipe.scss', './generate-recipe-resp.scss'],
 })
 export class GenerateRecipe {
+
+  ngOnInit() {
+    this.checkRequestValidity()
+  }
+
   // ==================================================
   // DEPENDENCY INJECTION
   // ==================================================
