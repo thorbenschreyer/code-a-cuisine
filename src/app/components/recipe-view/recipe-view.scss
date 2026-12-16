@@ -221,6 +221,73 @@ td {
 
 .direction-section {
   display: flex;
+  flex-direction: column;
   max-width: 100%;
   margin: 32px;
+}
+
+.recipe-direction-content {
+  display: flex;
+  justify-content: center;
+  width: 100%;
+  margin-top: 48px;
+}
+
+.recipe-directions {
+  display: flex;
+  max-width: 960px;
+  width: 100%;
+  column-gap: 60px;
+  row-gap: 40px;
+  flex-wrap: wrap;
+}
+
+.recipe-step {
+  max-width: 450px;
+  width: 100%;
+
+  > p {
+    margin-top: 16px;
+    margin-left: 38px;
+  }
+}
+
+.recipe-step-header {
+  display: flex;
+  align-items: center;
+}
+
+.recipe-step-header-h2 {
+  color: rgba(16, 49, 11, 1);
+  font-size: 24px;
+  font-family: 'Quicksand-Medium';
+  display: flex;
+  gap: 8px;
+  margin-right: 16px;
+}
+
+.number-badge {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: rgba(250, 240, 230, 1);
+  border-radius: 32px;
+  font-size: 18px;
+  font-family: 'Quicksand-Medium';
+  width: 32px;
+  height: 32px;
+}
+
+.finished-meal {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 60px 0px 40px 0px;
+  gap: 12px;
+  color: rgba(16, 49, 11, 1);
+  font-size: 16px;
+  font-family: 'Quicksand-Medium';
+  > span {
+    font-size: 20px;
+  }
 }
