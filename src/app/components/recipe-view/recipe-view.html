@@ -1,9 +1,9 @@
 <main class="recipe-view-content max-width">
-    <header>
+  <header>
     <img class="logo-pointer" routerLink="/" src="/assets/images/logo-green.svg" alt="main-logo" />
-  <p routerLink="/results" class="arrow-button">
-    <img src="/assets/images/arrow-left-green.svg" alt="arrow-left" />Recipe results
-  </p>
+    <p routerLink="/results" class="arrow-button">
+      <img src="/assets/images/arrow-left-green.svg" alt="arrow-left" />Recipe results
+    </p>
   </header>
 
   <section class="choosen-recipe">
@@ -129,47 +129,52 @@
         </div>
 
         <div class="recipe-direction-content">
-            <div class="recipe-directions">
-            
+          <div class="recipe-directions">
             @for (direction of loadedRecipe()?.directions; track $index; let index = $index) {
-                <div class="recipe-step">
-                    <div class="recipe-step-header">
-                        <h2 class="recipe-step-header-h2"><span class="number-badge">{{index + 1}}.</span>{{direction.title}}</h2>
+              <div class="recipe-step">
+                <div class="recipe-step-header">
+                  <h2 class="recipe-step-header-h2">
+                    <span class="number-badge">{{ index + 1 }}.</span>{{ direction.title }}
+                  </h2>
 
-                        @if (direction.cook === 1) {
-                        <span class="badge-cook badge-cook--green">
-                            <img src="/assets/images/chef1.svg" alt="cook1" /> Chef 1
-                        </span>
-                        } @else if (direction.cook === 2) {
-                        <span class="badge-cook badge-cook--orange">
-                            <img src="/assets/images/chef2.svg" alt="cook1" /> Chef 2
-                        </span>
-                        } @else if (direction.cook === 3) {
-                        <span class="badge-cook badge-cook--yellow">
-                            <img src="/assets/images/chef3.svg" alt="cook3" /> Chef 3
-                        </span>
-                        }
-                    </div>
-                    <p>{{direction.description}}</p>
+                  @if (direction.cook === 1) {
+                    <span class="badge-cook badge-cook--green">
+                      <img src="/assets/images/chef1.svg" alt="cook1" /> Chef 1
+                    </span>
+                  } @else if (direction.cook === 2) {
+                    <span class="badge-cook badge-cook--orange">
+                      <img src="/assets/images/chef2.svg" alt="cook1" /> Chef 2
+                    </span>
+                  } @else if (direction.cook === 3) {
+                    <span class="badge-cook badge-cook--yellow">
+                      <img src="/assets/images/chef3.svg" alt="cook3" /> Chef 3
+                    </span>
+                  }
                 </div>
+                <p>{{ direction.description }}</p>
+              </div>
             }
-            </div>
+          </div>
         </div>
-
-
       </section>
-
-      <p class="finished-meal"><span>Just finished this meal?</span>Give it a heart, so that the others know this is delicious.<img class="like-heart" (click)="likeRecipe()"   [src]="isLiked()
-    ? '/assets/images/heart-clicked.svg'
-    : '/assets/images/heart-green.svg'" alt="Heart-green"></p>
+      <div class="like-section">
+        <p class="finished-meal">
+          <span>Just finished this meal?</span>Give it a heart, so that the others know this is
+          delicious.
+        </p>
+        <img
+          class="like-heart"
+          (click)="likeRecipe()"
+          [src]="isLiked() ? '/assets/images/heart-clicked.svg' : '/assets/images/heart-green.svg'"
+          alt="Heart-green"
+        />
+      </div>
     </section>
 
     <!-- ##### Inspiration ##### -->
     <section class="find-inspiration">
-
-        <p>Find inspiration for your next culinary adventure!</p>
-        <button routerLink="/cookbook" class="btn btn--green btn-cookbook">Cookbook</button>
-
+      <p>Find inspiration for your next culinary adventure!</p>
+      <button routerLink="/cookbook" class="btn btn--green btn-cookbook">Cookbook</button>
     </section>
 
     <p routerLink="/generate" class="arrow-button arrow-button--position-right">

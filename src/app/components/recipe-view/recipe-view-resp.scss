@@ -1,0 +1,159 @@
+@media (max-width: 900px) {
+  header {
+    margin-left: 8px;
+  }
+
+  .choosen-recipe {
+    max-width: 100%;
+    margin: 32px 8px;
+  }
+}
+
+@media (max-width: 780px) {
+  .recipe-information {
+    flex-direction: column;
+    row-gap: 32px;
+    align-items: start;
+  }
+
+  .own-extra-ingredients-list {
+    flex-direction: column;
+    row-gap: 32px;
+  }
+
+  .find-inspiration > p {
+    margin-left: 16px;
+    font-size: 16px;
+  }
+
+  .btn-cookbook {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-right: 16px;
+    font-size: 16px;
+    width: 100px;
+    height: 40px;
+  }
+
+  .like-section {
+    margin: 24px 16px 24px 16px;
+    justify-content: center;
+  }
+
+  .finished-meal {
+    margin: unset;
+    flex-direction: column;
+    align-items: start;
+  }
+
+  .header-img-text {
+    font-size: 20px;
+  }
+
+  .recipe-header {
+    font-size: 40px;
+  }
+
+  td {
+    font-size: 16px;
+  }
+
+  .ingrdients-header {
+    font-size: 18px;
+    margin-bottom: 12px;
+  }
+
+  .header-img {
+    display: block;
+    height: 90px;
+  }
+
+  .nutritional-header--single {
+    font-size: 16px;
+  }
+
+  .nutritional-value {
+    font-size: 16px;
+  }
+
+  .coocking-person {
+    font-size: 16px;
+  }
+
+  .badge-cook {
+    font-size: 16px;
+  }
+
+  .badge-information {
+    font-size: 16px;
+  }
+
+  .badge-information-section {
+    gap: 8px;
+    margin-bottom: 10px;
+  }
+
+  .recipe-information {
+    row-gap: 16px;
+  }
+}
+
+@media (max-width: 470px) {
+  .header-img-text {
+    font-size: 16px;
+  }
+
+  .recipe-information {
+    margin: 8px;
+  }
+
+  .ingredients-information-section {
+    margin: 8px;
+  }
+
+  .direction-section {
+    margin: 8px;
+  }
+
+  .badge-information-section {
+    flex-wrap: wrap;
+  }
+
+  .header-img-text--direction-position {
+    top: 52%;
+  }
+
+  .nutritional-information-section {
+    gap: 10px;
+  }
+
+  .recipe-direction-content {
+    margin-top: 0px;
+  }
+
+  .own-extra-ingredients-list {
+    row-gap: 16px;
+  }
+
+  .recipe-step-header-h2 {
+    font-size: 16px;
+    margin-right: 4px;
+  }
+
+  .badge-cook {
+    min-width: 70px;
+    display: flex;
+    align-items: center;
+    gap: 2px;
+    font-size: 14px;
+    > img {
+      width: 16px;
+      height: 16px;
+    }
+  }
+
+  .recipe-step-header {
+    justify-content: space-between;
+  }
+}
