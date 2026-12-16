@@ -1,8 +1,10 @@
-<main class="recipe-view-content">
-  <img class="logo-pointer" routerLink="/" src="/assets/images/logo-green.svg" alt="main-logo" />
+<main class="recipe-view-content max-width">
+    <header>
+    <img class="logo-pointer" routerLink="/" src="/assets/images/logo-green.svg" alt="main-logo" />
   <p routerLink="/results" class="arrow-button">
     <img src="/assets/images/arrow-left-green.svg" alt="arrow-left" />Recipe results
   </p>
+  </header>
 
   <section class="choosen-recipe">
     <section class="recipe-content">
@@ -157,11 +159,18 @@
 
       </section>
 
-      <p class="finished-meal"><span>Just finished this meal?</span>Give it a heart, so that the others know this is delicious.<img src="/assets/images/heart-green.svg" alt="Heart-green"></p>
+      <p class="finished-meal"><span>Just finished this meal?</span>Give it a heart, so that the others know this is delicious.<img class="like-heart" (click)="likeRecipe()"   [src]="isLiked()
+    ? '/assets/images/heart-clicked.svg'
+    : '/assets/images/heart-green.svg'" alt="Heart-green"></p>
     </section>
 
     <!-- ##### Inspiration ##### -->
-    <section></section>
+    <section class="find-inspiration">
+
+        <p>Find inspiration for your next culinary adventure!</p>
+        <button routerLink="/cookbook" class="btn btn--green btn-cookbook">Cookbook</button>
+
+    </section>
 
     <p routerLink="/generate" class="arrow-button arrow-button--position-right">
       Generate new recipe <img src="/assets/images/arro-right-green.svg" alt="arrow-right" />

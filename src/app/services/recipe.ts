@@ -24,8 +24,12 @@ export class RecipeService {
 
   // FUNCTIONS
 
+  likeRecipe () {
+    console.log("Rezept + 1 Herz");
+    //TODO Recipe mit der ID XY Like + 1
+  }
+
   loadAllRecipes() {
-    // Verhindert mehrere gleichzeitige Anfragen
     if (this.isLoading()) return;
 
     this.isLoading.set(true);

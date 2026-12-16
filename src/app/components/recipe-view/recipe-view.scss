@@ -1,8 +1,13 @@
 .recipe-view-content {
   margin: 32px;
+  align-self: center;
   display: flex;
   flex-direction: column;
   flex: 1;
+}
+
+header {
+  margin-left: 32px;
 }
 
 .arrow-button {
@@ -22,7 +27,7 @@
 
 .choosen-recipe {
   max-width: 100%;
-  margin: 64px 16px;
+  margin: 64px 68px;
 }
 
 .recipe-content {
@@ -290,4 +295,40 @@ td {
   > span {
     font-size: 20px;
   }
+}
+
+.like-heart {
+  width: 52px;
+  height: 48px;
+  border-radius: 5px;
+  padding: 7px 6px;
+  cursor: pointer;
+  transition: ease-in-out 250ms;
+
+  &:hover {
+    background-color: rgba(215, 223, 215, 0.6);
+  }
+}
+
+.find-inspiration {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 32px 0px;
+  padding: 40px 0px;
+  background-color: rgba(57, 96, 57, 0.1);
+  border-radius: 20px;
+  gap: 24px;
+
+  > p {
+    color: rgba(16, 49, 11, 1);
+    font-family: 'Quicksand-Medium';
+    font-size: 24px;
+  }
+}
+
+.btn-cookbook {
+  width: 169px;
+  height: 62px;
+  font-size: 24px;
 }
