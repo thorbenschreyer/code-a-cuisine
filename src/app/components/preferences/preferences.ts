@@ -34,7 +34,7 @@ export class Preferences {
     if (typeOfAmount === this.portions) {
       typeOfAmount.update((value) => (value < 12 ? value + 1 : value));
     } else if (typeOfAmount === this.cooks) {
-      typeOfAmount.update((value) => (value < 3 ? value + 1 : value));
+      typeOfAmount.update((value) => (value < 4 ? value + 1 : value));
     }
   }
 
