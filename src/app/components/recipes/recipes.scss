@@ -14,6 +14,7 @@ header {
     align-items: center;
     gap: 8px;
     margin-top: 8px;
+    cursor: pointer;
   }
 }
 
@@ -31,8 +32,31 @@ header {
 }
 
 .cuisine-section {
-    background-color: aqua;
     max-width: 100%;
     height: 100px;
     margin: 16px 64px;
+}
+
+.header-img-section {
+  position: relative;
+}
+
+.header-img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.header-img-text {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  color: rgba(16, 49, 11, 1);
+  font-size: 40px;
+  font-family: 'Quicksand-Bold';
+
+  &--gourmet {
+    top:58%
+  }
 }
