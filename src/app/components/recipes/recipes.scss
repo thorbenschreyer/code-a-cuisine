@@ -80,6 +80,14 @@ header {
   display: flex;
   width: 100%;
   justify-content: space-between;
+  border-radius: 16px;
+  padding: 6px 10px;
+  transition: ease-in-out 250ms;
+  cursor: pointer;
+
+  &:hover {
+    background-color: rgba(250, 240, 230, 0.7);
+  }
 }
 
 .recipe-badges {

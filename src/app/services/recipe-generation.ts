@@ -41,9 +41,17 @@ export class RecipeGenerationService {
     return this.http.post<RecipeGenerationResponse>(this.webhookURL, recipeRequest);
   }
 
-  showGeneratedRecipe(id: string) {
-    this.router.navigate(['/recipe-view/' + id]);
+  showCookbookRecipe(id: string) {
+    this.router.navigate(['/recipe-view', id], {
+      queryParams: { from: 'cookbook' },
+    });
   }
 
 
+  
+  showGeneratedRecipe(id: string) {
+    this.router.navigate(['/recipe-view', id], {
+      queryParams: { from: 'results' },
+    });
+  }
 }

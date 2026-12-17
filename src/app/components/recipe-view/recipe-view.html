@@ -1,8 +1,8 @@
 <main class="recipe-view-content max-width">
   <header>
     <img class="logo-pointer" routerLink="/" src="/assets/images/logo-green.svg" alt="main-logo" />
-    <p routerLink="/results" class="arrow-button">
-      <img src="/assets/images/arrow-left-green.svg" alt="arrow-left" />Recipe results
+    <p [routerLink]="backRoute()" class="arrow-button">
+      <img src="/assets/images/arrow-left-green.svg" alt="arrow-left" />{{backText()}}
     </p>
   </header>
 

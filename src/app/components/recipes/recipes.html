@@ -38,7 +38,7 @@
 
     <section class="recipes-section">
       @for (recipe of cuisineCategory(); track recipe.id; let number = $index) {
-        <div class="recipe-card">
+        <div (click)="recipeGenerationService.showCookbookRecipe(recipe.id)" class="recipe-card">
           <div class="recipe-information">
             <div class="recipe-number">{{ number + 1 }}.</div>
 

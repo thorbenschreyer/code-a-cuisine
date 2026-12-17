@@ -45,4 +45,12 @@ export class RecipeView {
       },
     });
   }
+
+  recipeSource = this.route.snapshot.queryParamMap.get('from');
+
+  backText = computed(() =>
+    this.recipeSource === 'results' ? 'Results' : 'Cookbook',
+  );
+
+  backRoute = computed(() => (this.recipeSource === 'results' ? '/results' : '/cookbook'));
 }
