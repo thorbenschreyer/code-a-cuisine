@@ -1,6 +1,7 @@
 import { Component, inject } from '@angular/core';
 import { Router, RouterLink } from '@angular/router';
 import { RecipeGenerationService } from '../../services/recipe-generation';
+import { RecipeService } from '../../services/recipe';
 
 /**
  * Displays the cookbook overview and provides access to
@@ -21,6 +22,10 @@ export class Cookbook {
 
   /** Angular router used to navigate between application pages. */
   router = inject(Router);
+  recipeService = inject(RecipeService);
+
+  /** Shared computed signal containing the five most popular recipes. */
+  topFiveRecipes = this.recipeService.topFiveRecipes;
 
   /**
    * Navigates to the recipe overview of the selected cuisine.

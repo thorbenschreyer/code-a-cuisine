@@ -16,51 +16,17 @@
             <p class="liked-recipes-p">Most liked recipes<img class="liked-recipes-heart-img" src="/assets/images/heart-green.svg" alt="heart-green"></p>
 
             <section class="most-liked-recipes-section">
-                <!-- TODO: Add forschleife mit den 5 Rezepten mit den meisten Likes (Funktion filtert diese und stellt sie zur Verfügung) -->
-                <!--  ##### Recipe 1 ####  -->
-                <article routerLink="" class="most-liked-recipe">
+                
+                @for (recipe of topFiveRecipes(); track recipe.id) {
+                    <article (click)="recipeGenerationService.showCookbookRecipe(recipe.id)" class="most-liked-recipe">
                     <div class="most-liked-recipe-content">
-                        <p class="most-liked-recipe-cooking-time"><img class="most-liked-recipe-cooking-img" src="/assets/images/clock-green.svg" alt="clock">Cooking time: 20min</p>
-                        <p  class="most-liked-recipe-name">Pasta with spinach and cherry tomatoes</p>
+                        <p class="most-liked-recipe-cooking-time"><img class="most-liked-recipe-cooking-img" src="/assets/images/clock-green.svg" alt="clock">Cooking time: {{recipe.total_time}}</p>
+                        <p  class="most-liked-recipe-name">{{recipe.title}}</p>
                     </div>
-                    <p class="like-label"><img class="like-label-img"  src="/assets/images/heart-darkgreen.svg" alt="heart-dark-green">66</p>
+                    <p class="like-label"><img class="like-label-img"  src="/assets/images/heart-darkgreen.svg" alt="heart-dark-green">{{recipe.likes}}</p>
                 </article>
+                }
 
-                <!--  ##### Recipe 2 ####  -->
-                <article routerLink="" class="most-liked-recipe">
-                    <div class="most-liked-recipe-content">
-                        <p class="most-liked-recipe-cooking-time"><img class="most-liked-recipe-cooking-img" src="/assets/images/clock-green.svg" alt="clock">Cooking time: 20min</p>
-                        <p  class="most-liked-recipe-name">Pasta with spinach and cherry tomatoes</p>
-                    </div>
-                    <p class="like-label"><img class="like-label-img"  src="/assets/images/heart-darkgreen.svg" alt="heart-dark-green">66</p>
-                </article>
-
-                <!--  ##### Recipe 3 ####  -->
-                 <article routerLink="" class="most-liked-recipe">
-                    <div class="most-liked-recipe-content">
-                        <p class="most-liked-recipe-cooking-time"><img class="most-liked-recipe-cooking-img" src="/assets/images/clock-green.svg" alt="clock">Cooking time: 20min</p>
-                        <p  class="most-liked-recipe-name">Pasta with spinach and cherry tomatoes</p>
-                    </div>
-                    <p class="like-label"><img class="like-label-img"  src="/assets/images/heart-darkgreen.svg" alt="heart-dark-green">66</p>
-                </article>
-
-                <!--  ##### Recipe 4 ####  -->
-                <article routerLink="" class="most-liked-recipe">
-                    <div class="most-liked-recipe-content">
-                        <p class="most-liked-recipe-cooking-time"><img class="most-liked-recipe-cooking-img" src="/assets/images/clock-green.svg" alt="clock">Cooking time: 20min</p>
-                        <p  class="most-liked-recipe-name">Pasta with spinach and cherry tomatoes</p>
-                    </div>
-                    <p class="like-label"><img class="like-label-img"  src="/assets/images/heart-darkgreen.svg" alt="heart-dark-green">66</p>
-                </article>
-
-                <!--  ##### Recipe 5 ####  -->
-                <article routerLink="" class="most-liked-recipe">
-                    <div class="most-liked-recipe-content">
-                        <p class="most-liked-recipe-cooking-time"><img class="most-liked-recipe-cooking-img" src="/assets/images/clock-green.svg" alt="clock">Cooking time: 20min</p>
-                        <p  class="most-liked-recipe-name">Pasta with spinach and cherry tomatoes</p>
-                    </div>
-                    <p class="like-label"><img class="like-label-img"  src="/assets/images/heart-darkgreen.svg" alt="heart-dark-green">66</p>
-                </article>
             </section>
         </div>
     </section>

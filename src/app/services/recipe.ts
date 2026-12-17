@@ -1,4 +1,4 @@
-import { Injectable, inject, signal } from '@angular/core';
+import { Injectable, inject, signal, computed } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { Recipe } from '../interfaces/recipe.interface';
 import { Observable } from 'rxjs';
@@ -40,6 +40,24 @@ export class RecipeService {
    * Initialized with an empty array.
    */
   allRecipes = signal<Recipe[]>([]);
+
+  /**
+ * Computed signal containing the five most popular recipes.
+ *
+ * Creates a copy of the shared recipe array and sorts the recipes
+ * by their total number of likes in descending order.
+ *
+ * Returns a maximum of five recipes without modifying the
+ * original recipe array.
+ *
+ * Automatically updates whenever the shared recipe list
+ * or the number of recipe likes changes.
+ */
+topFiveRecipes = computed(() =>
+  [...this.allRecipes()]
+    .sort((a, b) => b.likes - a.likes)
+    .slice(0, 5),
+);
 
   /**
    * Signal indicating whether a recipe retrieval request is in progress.

@@ -36,7 +36,7 @@ export class RecipeGenerationService {
    * Currently points to the test webhook endpoint for development purposes.
    */
   private webhookURL =
-    'https://n8n.tas-development.de/webhook-test/7d5ac13a-6023-4228-aa03-98f81bf37c1a';
+    'https://n8n.tas-development.de/webhook/7d5ac13a-6023-4228-aa03-98f81bf37c1a';
 
   /**
    * Signal containing the recipes returned by the recipe generation backend.
