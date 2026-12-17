@@ -1,54 +1,75 @@
 <main class="recipe-list-content max-width">
   <header>
     <img class="logo-pointer" routerLink="/" src="/assets/images/logo-green.svg" alt="main-logo" />
+
     <p routerLink="/cookbook" class="arrow-button">
-      <img src="/assets/images/arrow-left-green.svg" alt="arrow-left" />Cookbook
+      <img src="/assets/images/arrow-left-green.svg" alt="arrow-left" />
+      Cookbook
     </p>
   </header>
+
   <div class="button-area">
-    <button class="btn btn--green generate-button">Generate a recipe</button>
+    <button routerLink="/generate" class="btn btn--green generate-button">Generate a recipe</button>
   </div>
 
   <section class="cuisine-section">
+    <!-- CUISINE HEADER -->
+
     <div class="header-img-section">
       @if (currentCuisineCategory === 'Italian') {
         <img class="header-img" src="/assets/images/italian-header.svg" alt="Italian-Cuisine" />
       } @else if (currentCuisineCategory === 'German') {
-        <img class="header-img" src="/assets/images/german-header.svg" alt="Italian-Cuisine" />
+        <img class="header-img" src="/assets/images/german-header.svg" alt="German-Cuisine" />
       } @else if (currentCuisineCategory === 'Japanese') {
-        <img class="header-img" src="/assets/images/japanese-header.svg" alt="Italian-Cuisine" />
+        <img class="header-img" src="/assets/images/japanese-header.svg" alt="Japanese-Cuisine" />
       } @else if (currentCuisineCategory === 'Gourmet') {
         <img
           class="header-img header-img--position"
           src="/assets/images/gourmet-header.svg"
-          alt="Italian-Cuisine"
+          alt="Gourmet-Cuisine"
         />
       } @else if (currentCuisineCategory === 'Indian') {
-        <img class="header-img" src="/assets/images/indian-header.svg" alt="Italian-Cuisine" />
+        <img class="header-img" src="/assets/images/indian-header.svg" alt="Indian-Cuisine" />
       } @else if (currentCuisineCategory === 'Fusion') {
-        <img class="header-img" src="/assets/images/fusion-header.svg" alt="Italian-Cuisine" />
+        <img class="header-img" src="/assets/images/fusion-header.svg" alt="Fusion-Cuisine" />
       }
 
       <span
         class="header-img-text"
         [class.header-img-text--gourmet]="currentCuisineCategory === 'Gourmet'"
-        >{{ currentCuisineCategory }}</span
       >
+        {{ currentCuisineCategory }}
+      </span>
     </div>
 
+    <!-- RECIPE LIST -->
+
     <section class="recipes-section">
-      @for (recipe of cuisineCategory(); track recipe.id; let number = $index) {
+      @for (recipe of displayedRecipes(); track recipe.id; let number = $index) {
         <div (click)="recipeGenerationService.showCookbookRecipe(recipe.id)" class="recipe-card">
           <div class="recipe-information">
-            <div class="recipe-number">{{ number + 1 }}.</div>
+            <!-- RECIPE NUMBER -->
+
+            <div class="recipe-number">
+              {{ (currentPage() - 1) * recipesPerPage + number + 1 }}.
+            </div>
+
+            <!-- RECIPE INFORMATION -->
 
             <div class="recipe-name">
               <p class="cooking-time">
-                <img src="/assets/images/clock.svg" alt="" /> Cooking time: {{ recipe.total_time }}
+                <img src="/assets/images/clock.svg" alt="" />
+                Cooking time: {{ recipe.total_time }}min
               </p>
-              <p class="recipe-title">{{ recipe.title }}</p>
+
+              <p class="recipe-title">
+                {{ recipe.title }}
+              </p>
             </div>
           </div>
+
+          <!-- RECIPE BADGES -->
+
           <div class="recipe-badges">
             @if (recipe.diet === 'Vegetarian') {
               <p class="badge">Vegetarian</p>
@@ -56,15 +77,72 @@
               <p class="badge">Vegan</p>
             } @else if (recipe.diet === 'Keto') {
               <p class="badge">Keto</p>
-            } @else {}
+            }
 
-            <p class="badge">{{ recipe.cooking_time }}</p>
             <p class="badge">
-              <img src="/assets/images/heart-darkgreen.svg" alt="likes" />{{ recipe.likes }}
+              {{ recipe.cooking_time }}
+            </p>
+
+            <p class="badge">
+              <img src="/assets/images/heart-darkgreen.svg" alt="likes" />
+              {{ recipe.likes }}
             </p>
           </div>
         </div>
+      } @empty {
+        @if (recipeService.isLoading()) {
+          <p class="empty-recipes">Loading recipes...</p>
+        } @else if (recipeService.errorMessage()) {
+          <p class="empty-recipes">
+            {{ recipeService.errorMessage() }}
+          </p>
+        } @else {
+          <p class="empty-recipes">No recipes available yet.</p>
+        }
       }
     </section>
+
+    <!-- PAGINATION -->
+      <nav class="pagination" aria-label="Recipe pages">
+        <!-- PREVIOUS PAGE -->
+
+        <button
+          class="pagination-arrow"
+          (click)="previousPage()"
+          [disabled]="currentPage() === 1"
+          aria-label="Previous page"
+        >
+          <img src="/assets/images/arrow-left-green.svg" alt="" />
+        </button>
+
+        <!-- PAGE NUMBERS -->
+
+        @for (page of paginationPages(); track $index) {
+          @if (page === '...') {
+            <span class="pagination-dots">...</span>
+          } @else {
+            <button
+              class="pagination-number"
+              [class.pagination-number--active]="currentPage() === page"
+              [attr.aria-current]="currentPage() === page ? 'page' : null"
+              (click)="goToPage(page)"
+            >
+              {{ page }}
+            </button>
+          }
+        }
+
+        <!-- NEXT PAGE -->
+
+        <button
+          class="pagination-arrow pagination-arrow--next"
+          (click)="nextPage()"
+          [disabled]="currentPage() === totalPages()"
+          aria-label="Next page"
+        >
+          <img src="/assets/images/arrow-left-green.svg" alt="" />
+        </button>
+      </nav>
+    
   </section>
 </main>
