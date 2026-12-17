@@ -32,9 +32,9 @@ header {
 }
 
 .cuisine-section {
-    max-width: 100%;
-    height: 100px;
-    margin: 16px 64px;
+  max-width: 100%;
+  height: 100px;
+  margin: 16px 64px;
 }
 
 .header-img-section {
@@ -57,6 +57,78 @@ header {
   font-family: 'Quicksand-Bold';
 
   &--gourmet {
-    top:58%
+    top: 58%;
   }
+}
+
+.recipes-section {
+  margin: auto;
+  margin-top: 40px;
+  width: 80%;
+  display: flex;
+  flex-direction: column;
+  row-gap: 16px;
+}
+
+.recipe-information {
+  display: flex;
+  align-items: end;
+  gap: 16px;
+}
+
+.recipe-card {
+  display: flex;
+  width: 100%;
+  justify-content: space-between;
+}
+
+.recipe-badges {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.recipe-number {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 30px;
+  height: 30px;
+  background-color: rgba(246, 227, 207, 1);
+  border-radius: 30px;
+  color: rgba(30, 85, 21, 1);
+  font-family: 'Quicksand-Medium';
+  font-size: 18px;
+}
+
+.cooking-time {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  color: rgba(57, 96, 57, 1);
+  font-family: 'Quicksand-Medium';
+  font-size: 16px;
+  > img {
+    width: 16px;
+    height: 16px;
+  }
+}
+
+.recipe-title {
+  color: rgba(30, 85, 21, 1);
+  font-family: 'Quicksand-Medium';
+  font-size: 24px;
+}
+
+.badge {
+  min-width: 63px;
+  display: flex;
+  align-items: center;
+  justify-content: end;
+  gap: 4px;
+  background-color: rgba(57, 96, 57, 0.3);
+  border-radius: 30px;
+  padding: 6px 12px;
+  color: rgba(16, 49, 11, 1);
+  font-family: 'Quicksand-Medium';
 }
