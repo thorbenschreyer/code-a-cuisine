@@ -16,7 +16,7 @@ import { RecipeGenerationService } from '../../services/recipe-generation';
   selector: 'app-recipes',
   imports: [RouterLink],
   templateUrl: './recipes.html',
-  styleUrl: './recipes.scss',
+  styleUrls: ['./recipes.scss', './recipe-resp.scss']
 })
 export class Recipes {
   /** Service responsible for retrieving and managing stored recipes. */
